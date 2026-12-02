@@ -2,1306 +2,844 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Potencial Sports — IA para Análise de Desempenho</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Potencial Sports · Programa beta para analistas de desempenho</title>
+<meta name="description" content="Plataforma em português que transforma dados do jogo em relatório profissional com IA. Analistas de desempenho: entrem no programa beta, testem e ajudem a construir a ferramenta.">
+<meta name="theme-color" content="#0a0d11">
+<meta property="og:title" content="Potencial Sports · Programa beta">
+<meta property="og:description" content="Dados do jogo viram relatório profissional em minutos. Vagas abertas para analistas testarem a plataforma.">
+<meta property="og:image" content="https://potencialsports.github.io/beta/logo%202.png">
+<meta property="og:url" content="https://potencialsports.github.io/beta/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="logo%202.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --ground:#0a0d11;--rail:#0e1217;--surface:#121820;--surface-2:#171e28;--surface-3:#1d2531;
+  --line:#1f2833;--line-2:#2a3542;--line-3:#3a4757;
+  --ink:#e8edf3;--ink-2:#b3bdca;--ink-3:#94a0b0;--ink-4:#7d8999;
+  --brand:#39d41a;--brand-ink:#061204;--brand-hover:#4fe232;--brand-wash:rgba(57,212,26,.09);--brand-line:rgba(57,212,26,.32);
+  --warn:#f5a524;--danger:#f0525a;--info:#4ea4ff;
+  --font-ui:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-num:'Barlow Semi Condensed','Barlow',system-ui,sans-serif;
+  --r-lg:14px;--r:10px;--r-sm:7px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
 
-:root {
-  --green: #39d41a;
-  --green-dim: rgba(57,212,26,0.10);
-  --green-border: rgba(57,212,26,0.22);
-  --bg: #080808;
-  --bg2: #0a0a0a;
-  --card: #0e0e0e;
-  --card2: #111;
-  --input-bg: #0a0a0a;
-  --border: rgba(255,255,255,0.06);
-  --border-mid: rgba(255,255,255,0.09);
-  --border-strong: rgba(255,255,255,0.13);
-  --text: #f0f0f0;
-  --text-muted: #555;
-  --text-secondary: #888;
-  --radius: 10px;
-  --radius-lg: 16px;
+/* ---------- topo ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(10,13,17,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-num);font-weight:700;font-size:19px;letter-spacing:.2px}
+.brand img{width:34px;height:34px;border-radius:8px;background:#0c1014;border:1px solid var(--line)}
+.brand span{color:var(--brand)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-wash);border:1px solid var(--brand-line);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(57,212,26,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(57,212,26,.55)}70%{box-shadow:0 0 0 7px rgba(57,212,26,0)}100%{box-shadow:0 0 0 0 rgba(57,212,26,0)}}
+.top .spacer{flex:1}
+.top .login{font-size:14px;color:var(--ink-2);padding:8px 10px;border-radius:8px;transition:color .2s}
+.top .login:hover{color:var(--ink)}
+@media(max-width:560px){.top .login,.top .pill{display:none}}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r);font-weight:600;font-size:15.5px;transition:background .2s,transform .2s var(--ease),border-color .2s,color .2s;white-space:nowrap}
+.btn i{font-size:19px;transition:transform .25s var(--ease)}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-primary:hover i.ti-arrow-right{transform:translateX(3px)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--line-3);background:var(--surface)}
+.btn-sm{height:38px;padding:0 14px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:44px 0 36px;overflow:hidden}
+.pitch{position:absolute;inset:0;pointer-events:none;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 20%,transparent 75%)}
+.pitch svg{width:100%;height:100%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--brand);border-radius:2px}
+h1{font-family:var(--font-num);font-weight:700;font-size:clamp(38px,6.2vw,62px);line-height:1.02;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brand)}
+.lede{font-size:18px;color:var(--ink-2);margin:20px 0 28px;max-width:34ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:13.5px;color:var(--ink-3)}
+.hero-note i{color:var(--brand);font-size:17px}
+@media(max-width:880px){
+  .hero{padding:28px 0 24px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .lede{font-size:17px}
+  .hero-cta .btn{flex:1 1 auto}
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+/* hero: entrada */
+.js .in{opacity:0;transform:translateY(14px);animation:inUp .8s var(--ease) forwards}
+.js .in.d1{animation-delay:.08s}.js .in.d2{animation-delay:.16s}.js .in.d3{animation-delay:.24s}.js .in.d4{animation-delay:.34s}.js .in.d5{animation-delay:.46s}
+@keyframes inUp{to{opacity:1;transform:none}}
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+/* ---------- card de relatório (demo) ---------- */
+.report{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.report-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.avatar{width:38px;height:38px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;color:var(--ink-2);font-size:20px}
+.rh-txt{flex:1;min-width:0}
+.rh-name{font-weight:600;font-size:15px}
+.rh-meta{font-size:12.5px;color:var(--ink-3)}
+.status{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--surface-3);color:var(--ink-3);display:inline-flex;align-items:center;gap:6px;transition:all .3s}
+.status.done{background:var(--brand-wash);color:var(--brand)}
+.status .spin{width:10px;height:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.status.done .spin{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.report-body{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0 12px;align-items:center}
+.radar{width:150px;height:150px}
+.radar .shape{transform-origin:84px 84px;transform:scale(.05);opacity:0;transition:transform 1.1s var(--ease),opacity .4s}
+.report.run .radar .shape{transform:scale(1);opacity:1}
+.score{display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+.score b{font-family:var(--font-num);font-size:46px;line-height:1;font-weight:700}
+.score span{font-size:12.5px;color:var(--ink-3)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:62px 1fr 26px;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.bar .t{height:6px;border-radius:6px;background:var(--surface-3);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:6px;background:var(--brand);transition:width 1.1s var(--ease)}
+.bar .t i.mid{background:var(--warn)}
+.bar b{font-family:var(--font-num);font-weight:600;text-align:right;color:var(--ink)}
+.report-text{border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--ink-2);min-height:66px}
+.report-text .lbl{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);margin-bottom:4px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--brand);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.report-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.report-foot small{font-size:11.5px;color:var(--ink-4)}
+.regen{font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line-2);border-radius:8px;transition:all .2s}
+.regen:hover{color:var(--ink);border-color:var(--line-3)}
+.regen i{font-size:15px}
+.float-chip{position:absolute;font-size:12.5px;font-weight:600;background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;display:flex;align-items:center;gap:7px;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:all .6s var(--ease)}
+.float-chip i{color:var(--brand);font-size:16px}
+.report.run .float-chip{opacity:1;transform:none}
+.fc1{top:-14px;right:18px;transition-delay:1.2s!important}
+.fc2{bottom:-18px;left:-20px;transition-delay:1.6s!important}
+@media(max-width:880px){.fc2{left:auto;right:12px}}
+@media(max-width:420px){.report-body{grid-template-columns:118px 1fr;gap:12px}.radar{width:118px;height:118px}.score b{font-size:38px}.bar{grid-template-columns:54px 1fr 22px}}
+
+/* ---------- links rápidos (função linktree) ---------- */
+.quick{padding:8px 0 8px}
+.quick-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qlink{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);transition:border-color .2s,background .2s,transform .25s var(--ease)}
+.qlink:hover{border-color:var(--line-3);background:var(--surface-2);transform:translateY(-2px)}
+.qlink .qi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--surface-3);color:var(--ink-2);font-size:20px;flex:none}
+.qlink.main{border-color:var(--brand-line);background:linear-gradient(180deg,rgba(57,212,26,.08),rgba(57,212,26,.02))}
+.qlink.main .qi{background:var(--brand);color:var(--brand-ink)}
+.qlink .qt{flex:1;min-width:0}
+.qlink b{display:block;font-weight:600;font-size:15px}
+.qlink small{display:block;font-size:13px;color:var(--ink-3)}
+.qlink>i{color:var(--ink-4);font-size:18px;transition:transform .2s,color .2s}
+.qlink:hover>i{transform:translateX(3px);color:var(--ink-2)}
+@media(max-width:760px){.quick-list{grid-template-columns:1fr}}
+
+/* ---------- seções ---------- */
+section.sec{padding:84px 0 0}
+.sec-head{max-width:640px;margin-bottom:34px}
+.kicker{font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+h2{font-family:var(--font-num);font-weight:700;font-size:clamp(30px,4.4vw,42px);line-height:1.08}
+.sec-head p{color:var(--ink-2);font-size:17px;margin-top:12px}
+@media(max-width:600px){section.sec{padding-top:64px}}
+
+/* CTA de fim de seção */
+.cta-band{margin-top:34px;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:18px 20px;border:1px dashed var(--line-2);border-radius:var(--r-lg);background:rgba(18,24,32,.5)}
+.cta-band p{flex:1 1 280px;color:var(--ink-2);font-size:15.5px}
+.cta-band p strong{color:var(--ink);font-weight:600}
+@media(max-width:600px){.cta-band .btn{width:100%}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+.js .rv-s>*{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv-s.on>*{opacity:1;transform:none}
+.js .rv-s.on>*:nth-child(2){transition-delay:.07s}.js .rv-s.on>*:nth-child(3){transition-delay:.14s}.js .rv-s.on>*:nth-child(4){transition-delay:.21s}.js .rv-s.on>*:nth-child(5){transition-delay:.28s}.js .rv-s.on>*:nth-child(6){transition-delay:.35s}
+
+/* antes / depois */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vcol{border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;background:var(--surface)}
+.vcol.now{border-color:var(--brand-line);background:linear-gradient(180deg,rgba(57,212,26,.06),transparent 60%),var(--surface)}
+.vcol h3{font-size:14px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vcol.now h3{color:var(--brand)}
+.vcol .big{font-family:var(--font-num);font-size:34px;font-weight:700;margin-bottom:14px}
+.vcol ul{list-style:none;display:grid;gap:10px}
+.vcol li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+.vcol li i{font-size:18px;color:var(--ink-4);flex:none;margin-top:2px}
+.vcol.now li i{color:var(--brand)}
+@media(max-width:700px){.versus{grid-template-columns:1fr}}
+
+/* módulos (interativo) */
+.mods{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+.mod-tabs{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:var(--r-lg);padding:6px;background:var(--rail)}
+.mod-tab{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border-radius:9px;font-size:15px;font-weight:500;color:var(--ink-2);transition:background .2s,color .2s;position:relative}
+.mod-tab i{font-size:19px;color:var(--ink-4);transition:color .2s}
+.mod-tab:hover{background:var(--surface);color:var(--ink)}
+.mod-tab[aria-selected="true"]{background:var(--surface-3);color:var(--ink)}
+.mod-tab[aria-selected="true"] i{color:var(--brand)}
+.mod-tab[aria-selected="true"]::before{content:'';position:absolute;left:-6px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--brand)}
+.mod-panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:26px;min-height:100%;position:relative;overflow:hidden}
+.mod-panel .mp-in{animation:mpIn .45s var(--ease)}
+@keyframes mpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mp-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--brand-wash);color:var(--brand);font-size:26px;border:1px solid var(--brand-line);margin-bottom:16px}
+.mp-title{font-family:var(--font-num);font-size:28px;font-weight:700;line-height:1.1}
+.mp-desc{color:var(--ink-2);margin:10px 0 18px;max-width:52ch}
+.mp-out{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);margin-bottom:10px}
+.mp-list{display:flex;flex-wrap:wrap;gap:8px}
+.mp-list span{font-size:13.5px;padding:6px 11px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-2)}
+.mp-step{position:absolute;right:22px;top:22px;font-family:var(--font-num);font-size:13px;color:var(--ink-4)}
+@media(max-width:800px){
+  .mods{grid-template-columns:1fr}
+  .mod-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:5px;margin:0 -20px;border-radius:0;border-left:0;border-right:0;padding-left:20px;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .mod-tabs::-webkit-scrollbar{display:none}
+  .mod-tab{flex:none;white-space:nowrap;padding:9px 12px;font-size:14px}
+  .mod-tab[aria-selected="true"]::before{left:12px;right:12px;top:auto;bottom:-5px;width:auto;height:2px}
+  .mod-panel{padding:22px 20px}
 }
 
-/* ── SCROLL REVEAL ── */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
-.reveal-stagger.in-view > * { animation: none; }
-.reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
-.reveal-stagger.in-view > *:nth-child(1) { transition-delay: 0s; }
-.reveal-stagger.in-view > *:nth-child(2) { transition-delay: .07s; }
-.reveal-stagger.in-view > *:nth-child(3) { transition-delay: .14s; }
-.reveal-stagger.in-view > *:nth-child(4) { transition-delay: .21s; }
-.reveal-stagger.in-view > *:nth-child(5) { transition-delay: .28s; }
-.reveal-stagger.in-view > *:nth-child(6) { transition-delay: .35s; }
-.reveal-stagger.in-view > * { opacity: 1; transform: translateY(0); }
-
-/* ── SECTION DEPTH GRADIENTS ── */
-section { position: relative; }
-section::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 120px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 100%);
-  pointer-events: none; z-index: 0;
-}
-section > .section-inner, section > .cta-final-content { position: relative; z-index: 1; }
-
-/* ── GLOW-BORDER HOVER (cards) ── */
-.glow-card { position: relative; transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s; }
-.glow-card:hover { border-color: var(--green-border); box-shadow: 0 0 0 1px rgba(57,212,26,0.12), 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(57,212,26,0.08); transform: translateY(-3px); }
-
-/* ── BUTTON GLOW ── */
-.btn-primary { position: relative; overflow: hidden; }
-.btn-primary::after {
-  content: ''; position: absolute; inset: -2px; border-radius: inherit;
-  box-shadow: 0 0 0 0 rgba(57,212,26,0.5); transition: box-shadow .3s;
-  pointer-events: none;
-}
-.btn-primary:hover::after { box-shadow: 0 0 26px 4px rgba(57,212,26,0.35); }
-.btn-ghost:hover { box-shadow: 0 0 20px rgba(255,255,255,0.04); }
-
-/* CTA pulse */
-.pulse-cta { animation: ctaPulse 2.6s ease-in-out infinite; }
-@keyframes ctaPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(57,212,26,0.35); }
-  50% { box-shadow: 0 0 0 10px rgba(57,212,26,0); }
+/* passos */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.steps .track{position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
+.steps .track i{display:block;height:100%;width:0;background:var(--brand);transition:width 1.6s var(--ease)}
+.steps.on .track i{width:100%}
+.step{position:relative;padding:0 4px}
+.step .n{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ground);border:2px solid var(--line-2);font-family:var(--font-num);font-weight:700;font-size:20px;color:var(--ink-3);margin-bottom:18px;transition:border-color .4s,color .4s,background .4s}
+.steps.on .step .n{border-color:var(--brand);color:var(--brand);background:#0d1610}
+.steps.on .step:nth-child(3) .n{transition-delay:.5s}.steps.on .step:nth-child(4) .n{transition-delay:1.1s}
+.step h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.step p{color:var(--ink-2);font-size:15px}
+@media(max-width:760px){
+  .steps{grid-template-columns:1fr;gap:26px}
+  .steps .track{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}
+  .steps .track i{width:100%;height:0;transition:height 1.6s var(--ease)}
+  .steps.on .track i{height:100%;width:100%}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:0 16px}
+  .step .n{grid-row:span 2;margin:0}
 }
 
-/* Beta badge animation */
-.nav-badge { position: relative; padding-left: 22px !important; }
-.nav-badge::before {
-  content: ''; position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-  width: 6px; height: 6px; border-radius: 50%; background: var(--green);
-  box-shadow: 0 0 0 0 rgba(57,212,26,0.6);
-  animation: badgePing 1.8s ease-out infinite;
-}
-@keyframes badgePing {
-  0% { box-shadow: 0 0 0 0 rgba(57,212,26,0.6); }
-  70% { box-shadow: 0 0 0 7px rgba(57,212,26,0); }
-  100% { box-shadow: 0 0 0 0 rgba(57,212,26,0); }
-}
+/* para quem */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.who-card{padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);transition:border-color .25s,transform .25s var(--ease)}
+.who-card:hover{border-color:var(--line-3);transform:translateY(-3px)}
+.who-card i{font-size:24px;color:var(--brand)}
+.who-card h3{font-size:16.5px;font-weight:600;margin:12px 0 4px}
+.who-card p{font-size:14.5px;color:var(--ink-2)}
+@media(max-width:860px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.who{grid-template-columns:1fr}}
 
-/* Hero grid canvas */
-.hero-grid-canvas { position: absolute; inset: 0; z-index: 0; opacity: 0.55; pointer-events: none; }
+/* acordo do tester */
+.deal{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.deal-col{padding:28px}
+.deal-col+.deal-col{border-left:1px solid var(--line)}
+.deal-col h3{font-family:var(--font-num);font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.deal-col h3 i{font-size:22px;color:var(--brand)}
+.deal-col ol{list-style:none;display:grid;gap:14px}
+.deal-col li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--ink-2)}
+.deal-col li b{display:block;color:var(--ink);font-weight:600}
+.deal-col li .k{width:28px;height:28px;border-radius:8px;background:var(--surface-3);display:grid;place-items:center;font-family:var(--font-num);font-weight:700;font-size:14px;color:var(--ink-2)}
+@media(max-width:760px){.deal{grid-template-columns:1fr}.deal-col+.deal-col{border-left:0;border-top:1px solid var(--line)}.deal-col{padding:22px 20px}}
 
-/* Report lines fill animation */
-.report-line { position: relative; overflow: hidden; }
-.report-line .fill { position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, rgba(57,212,26,0.55), rgba(57,212,26,0.2)); border-radius: 3px; transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
-.mockup-report.in-view .report-line.w100 .fill { width: 100%; transition-delay: .1s; }
-.mockup-report.in-view .report-line.w85 .fill { width: 85%; transition-delay: .25s; }
-.mockup-report.in-view .report-line.w90 .fill { width: 90%; transition-delay: .4s; }
-.mockup-report.in-view .report-line.w70 .fill { width: 70%; transition-delay: .55s; }
-.mockup-report.in-view .report-line.w60 .fill { width: 60%; transition-delay: .7s; }
+/* depoimento */
+.quote{border-left:3px solid var(--brand);padding:6px 0 6px 22px;max-width:760px}
+.quote p{font-size:clamp(19px,2.4vw,23px);line-height:1.45;color:var(--ink)}
+.quote footer{margin-top:14px;font-size:14px;color:var(--ink-3)}
+.quote footer b{color:var(--ink-2);font-weight:600}
 
-.mockup-tag { position: relative; }
-.mockup-tag::before {
-  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--green); margin-right: 5px; animation: dotBlink 1.6s ease-in-out infinite;
-}
-@keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+/* faq */
+.faq{display:grid;gap:8px;max-width:820px}
+.faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .2s}
+.faq details[open]{border-color:var(--line-2)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{font-size:18px;color:var(--ink-3);transition:transform .3s var(--ease)}
+.faq details[open] summary i{transform:rotate(45deg);color:var(--brand)}
+.faq .a{padding:0 18px 16px;color:var(--ink-2);font-size:15px}
 
-.report-badge { animation: badgeGlow 2.4s ease-in-out infinite; }
-@keyframes badgeGlow {
-  0%, 100% { box-shadow: 0 0 0 rgba(57,212,26,0); }
-  50% { box-shadow: 0 0 10px rgba(57,212,26,0.35); }
-}
+/* formulário */
+.form-sec{padding:84px 0 40px}
+.form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.form-aside ul{list-style:none;display:grid;gap:12px;margin-top:22px}
+.form-aside li{display:flex;gap:10px;color:var(--ink-2);font-size:15px}
+.form-aside li i{color:var(--brand);font-size:19px;flex:none;margin-top:1px}
+.fcard{background:var(--surface);border:1px solid var(--line-2);border-radius:18px;padding:24px;position:relative}
+.fprog{display:flex;gap:6px;align-items:center;margin-bottom:20px}
+.fprog i{flex:1;height:4px;border-radius:4px;background:var(--surface-3);overflow:hidden;position:relative}
+.fprog i::after{content:'';position:absolute;inset:0;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.fprog i.on::after{transform:scaleX(1)}
+.fprog span{font-family:var(--font-num);font-size:13px;color:var(--ink-3);margin-left:6px;min-width:34px;text-align:right}
+.fstep{display:none}
+.fstep.active{display:block;animation:mpIn .4s var(--ease)}
+.fq{font-family:var(--font-num);font-size:22px;font-weight:700;margin-bottom:14px;line-height:1.2}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface-2);font-size:15px;color:var(--ink-2);transition:all .18s}
+.opt:hover{border-color:var(--line-3);color:var(--ink)}
+.opt .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-3);flex:none;display:grid;place-items:center;transition:border-color .18s}
+.opt .rd::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand);transform:scale(0);transition:transform .2s var(--ease)}
+.opt[aria-checked="true"]{border-color:var(--brand-line);background:var(--brand-wash);color:var(--ink)}
+.opt[aria-checked="true"] .rd{border-color:var(--brand)}
+.opt[aria-checked="true"] .rd::after{transform:scale(1)}
+.opt i{font-size:19px;color:var(--ink-4)}
+.opt[aria-checked="true"] i{color:var(--brand)}
+.field{margin-top:14px}
+.field label{display:block;font-size:13.5px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
+.field label small{color:var(--ink-4);font-weight:400}
+.field input{width:100%;height:48px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:var(--ink-4)}
+.field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(57,212,26,.15)}
+.cond{display:none}
+.cond.show{display:block;animation:mpIn .35s var(--ease)}
+.ferr{display:none;color:var(--danger);font-size:13px;margin-top:8px}
+.ferr.show{display:block}
+.factions{display:flex;gap:10px;margin-top:20px}
+.factions .btn-primary{flex:1}
+.spinner{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.fsuccess{display:none;text-align:center;padding:10px 4px}
+.fsuccess.show{display:block;animation:mpIn .5s var(--ease)}
+.check{width:64px;height:64px;margin:4px auto 14px}
+.check circle{stroke:var(--brand);stroke-width:2.5;fill:var(--brand-wash);stroke-dasharray:180;stroke-dashoffset:180;animation:draw .7s var(--ease) forwards}
+.check path{stroke:var(--brand);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .45s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fsuccess h3{font-family:var(--font-num);font-size:26px;font-weight:700}
+.fsuccess p{color:var(--ink-2);margin:8px auto 20px;max-width:40ch;font-size:15px}
+.fsuccess .btn{width:100%}
+.fsuccess .alt{display:block;margin-top:12px;font-size:14px;color:var(--ink-3)}
+.fsuccess .alt a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.fine{font-size:12.5px;color:var(--ink-4);margin-top:14px}
+@media(max-width:860px){.form-wrap{grid-template-columns:1fr;gap:24px}.fcard{padding:20px 18px}}
 
-.timer-badge { animation: timerFloat 3s ease-in-out infinite; }
-@keyframes timerFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+/* rodapé */
+.foot{border-top:1px solid var(--line);margin-top:60px;padding:30px 0 110px}
+.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:40px;width:auto;opacity:.9}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
+.foot nav a:hover{color:var(--ink)}
+@media(min-width:861px){.foot{padding-bottom:40px}}
 
-.sidebar-item.active { position: relative; }
-.mc-value.green, .h-stat-num span, .numero-value span { text-shadow: 0 0 18px rgba(57,212,26,0.35); }
+/* CTA fixo no celular */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;background:rgba(18,24,32,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transform:translateY(140%);transition:transform .45s var(--ease)}
+.dock.show{transform:none}
+.dock p{flex:1;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.dock p b{display:block;color:var(--ink);font-size:14.5px}
+.dock .btn{height:44px;padding:0 16px}
+@media(min-width:861px){.dock{display:none}}
 
-
-/* ── WATERMARK ── */
-.hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
-
-/* ── BRAND LOGO — PULSE GLOW (not float) ── */
-.hero-logo-mark {
-  animation: logoPulseGlow 3.2s ease-in-out infinite;
-  transform-origin: center;
-}
-@keyframes logoPulseGlow {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 22px rgba(57,212,26,0.22)) drop-shadow(0 0 2px rgba(57,212,26,0.15));
-  }
-  50% {
-    transform: scale(1.045);
-    filter: drop-shadow(0 0 55px rgba(57,212,26,0.55)) drop-shadow(0 0 12px rgba(57,212,26,0.35));
-  }
-}
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 1.1rem 2.5rem;
-  display: flex; align-items: center; justify-content: space-between;
-  background: rgba(8,8,8,0.82); backdrop-filter: blur(16px);
-  border-bottom: 0.5px solid var(--border);
-}
-.logo { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 9px; letter-spacing: -0.01em; }
-.logo-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
-.nav-right { display: flex; align-items: center; gap: 1rem; }
-.nav-badge { font-size: 11px; font-weight: 500; color: var(--green); background: var(--green-dim); border: 0.5px solid var(--green-border); padding: 4px 12px; border-radius: 20px; letter-spacing: 0.05em; }
-.nav-cta { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #080808; background: var(--green); padding: 8px 18px; border-radius: var(--radius); text-decoration: none; transition: opacity .15s; }
-.nav-cta:hover { opacity: .88; }
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 9rem 1.5rem 5rem;
-  position: relative; overflow: hidden;
-}
-.hero-glow {
-  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
-  width: 800px; height: 600px;
-  background: radial-gradient(ellipse at center top, rgba(57,212,26,0.07) 0%, transparent 65%);
-  pointer-events: none;
-}
-.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; color: var(--green); text-transform: uppercase; margin-bottom: 1.75rem; display: flex; align-items: center; gap: 8px; justify-content: center; }
-.hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 24px; height: 0.5px; background: var(--green-border); }
-.hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 6.5vw, 4.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; color: #fff; max-width: 820px; margin-bottom: 1.5rem; }
-.hero-title .accent { color: var(--green); }
-.hero-title .dim { color: #444; }
-.hero-sub { font-size: 1.05rem; color: var(--text-secondary); max-width: 500px; line-height: 1.75; margin-bottom: 2.5rem; }
-.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #080808; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; padding: 14px 28px; border-radius: var(--radius); border: none; cursor: pointer; text-decoration: none; transition: opacity .15s; }
-.btn-primary:hover { opacity: .88; }
-.btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: 14px; padding: 13px 24px; border-radius: var(--radius); border: 0.5px solid var(--border-strong); text-decoration: none; transition: color .15s, border-color .15s; }
-.btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
-
-/* hero stats */
-.hero-stats { display: flex; gap: 0; border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); overflow: hidden; background: var(--card); }
-.h-stat { padding: 1.25rem 2rem; text-align: center; border-right: 0.5px solid var(--border-mid); }
-.h-stat:last-child { border-right: none; }
-.h-stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; color: #fff; letter-spacing: -0.03em; }
-.h-stat-num span { color: var(--green); }
-.h-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
-/* ── MACBOOK SCROLL EXPERIENCE ── */
-.mac-scroll-wrap { position: relative; height: 300vh; }
-.mac-sticky {
-  position: sticky; top: 0; height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; perspective: 2400px;
-}
-.mac-ambient-glow {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-  width: 900px; height: 560px;
-  background: radial-gradient(ellipse, rgba(57,212,26,0.09) 0%, transparent 70%);
-  pointer-events: none; z-index: 0;
-}
-.mac-scroll-hint {
-  position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-muted); z-index: 2; transition: opacity .4s ease;
-}
-.mac-stage {
-  position: relative; width: min(880px, 84vw); z-index: 1;
-  transform-style: preserve-3d;
-  transform: rotateX(10deg);
-}
-.mac-laptop { position: relative; width: 100%; transform-style: preserve-3d; }
-
-.mac-lid {
-  position: relative; width: 100%; aspect-ratio: 16 / 10.2;
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(-98deg);
-}
-.mac-screen {
-  position: absolute; inset: 0;
-  background: #030303; border: 7px solid #1b1b1b;
-  border-radius: 15px 15px 3px 3px;
-  overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
-}
-.mac-notch {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 130px; height: 16px; background: #030303;
-  border-radius: 0 0 10px 10px; z-index: 5;
-}
-.mac-menubar {
-  height: 26px; display: flex; align-items: center; gap: 8px;
-  padding: 0 14px; background: #060606; border-bottom: 0.5px solid var(--border);
-  font-size: 10px; color: var(--text-muted);
-}
-.mb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px rgba(57,212,26,0.7); flex-shrink: 0; }
-.mb-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--text-secondary); }
-.mb-right { margin-left: auto; display: flex; gap: 10px; }
-.mac-screen-body { position: relative; height: calc(100% - 26px); overflow: hidden; }
-
-.mac-base {
-  position: relative; width: 106%; left: -3%; height: 16px;
-  background: linear-gradient(180deg, #232323, #0c0c0c);
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 40px 90px rgba(0,0,0,0.75);
-}
-.mac-keyboard-deck { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-.mac-trackpad { width: 130px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.06); }
-.mac-shadow {
-  position: absolute; left: 50%; bottom: -50px; transform: translateX(-50%);
-  width: 70%; height: 40px; border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0,0,0,0.55) 0%, transparent 72%);
-}
-
-@media (max-width: 768px) {
-  .mac-scroll-wrap { height: 240vh; }
-  .mac-stage { width: 92vw; }
-  .mac-notch { width: 90px; height: 12px; }
-}
-
-/* ── SCREEN CONTENT (reused inside the laptop) ── */
-.mockup-body { display: grid; grid-template-columns: 200px 1fr; min-height: 420px; height: 100%; }
-.mockup-sidebar { background: #090909; border-right: 0.5px solid var(--border); padding: 1rem 0; }
-.sidebar-logo { padding: 0.5rem 1rem 1rem; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
-.sidebar-logo-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
-.sidebar-item { padding: 8px 1rem; font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; cursor: default; border-radius: 0; transition: background .1s; }
-.sidebar-item.active { color: #fff; background: rgba(255,255,255,0.04); border-left: 2px solid var(--green); }
-.sidebar-item .si-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.5; flex-shrink: 0; }
-.sidebar-item.active .si-dot { background: var(--green); opacity: 1; }
-.mockup-main { padding: 1.5rem; overflow: auto; }
-.mockup-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-.mockup-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #fff; }
-.mockup-tag { font-size: 10px; color: var(--green); background: var(--green-dim); border: 0.5px solid var(--green-border); padding: 3px 10px; border-radius: 20px; }
-.mockup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-.mockup-card { background: #111; border: 0.5px solid var(--border-mid); border-radius: 8px; padding: 12px; }
-.mc-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; }
-.mc-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
-.mc-value.green { color: var(--green); }
-.mc-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
-.mockup-report { background: #111; border: 0.5px solid var(--border-mid); border-radius: 8px; padding: 14px; }
-.report-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.report-title { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
-.report-badge { font-size: 9px; color: var(--green); background: var(--green-dim); padding: 2px 8px; border-radius: 10px; }
-.report-lines { display: flex; flex-direction: column; gap: 5px; }
-.report-line { height: 6px; border-radius: 3px; background: #1a1a1a; }
-.report-line.w100 { width: 100%; }
-.report-line.w85 { width: 85%; }
-.report-line.w70 { width: 70%; }
-.report-line.w90 { width: 90%; }
-.report-line.w60 { width: 60%; }
-.timer-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-dim); border: 0.5px solid var(--green-border); border-radius: 6px; padding: 6px 12px; margin-top: 10px; font-size: 11px; color: var(--green); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-
-/* ── SECTIONS SHARED ── */
-section { padding: 6rem 1.5rem; }
-.section-inner { max-width: 1080px; margin: 0 auto; }
-.section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--green); text-transform: uppercase; margin-bottom: 1rem; }
-.section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.025em; color: #fff; line-height: 1.15; margin-bottom: 1rem; }
-.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
-.divider { width: 100%; height: 0.5px; background: var(--border); }
-
-
-/* ── PROBLEMA ── */
-.problema-section { background: var(--bg2); }
-.problema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-.problema-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
-.problema-item { display: flex; gap: 14px; align-items: flex-start; }
-.problema-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,80,80,0.08); border: 0.5px solid rgba(255,80,80,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-.problema-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; padding-top: 6px; }
-.problema-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
-
-/* comparativo */
-.comparativo { background: var(--card); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); overflow: hidden; }
-.comp-header { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 0.5px solid var(--border-mid); }
-.comp-col-label { padding: 1rem 1.25rem; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.comp-col-label.highlight { color: var(--green); background: var(--green-dim); }
-.comp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 0.5px solid var(--border); }
-.comp-row:last-child { border-bottom: none; }
-.comp-cell { padding: 0.9rem 1.25rem; font-size: 13px; color: var(--text-secondary); }
-.comp-cell.feature { color: var(--text); font-weight: 500; }
-.comp-cell.bad { color: #ff5555; }
-.comp-cell.good { color: var(--green); font-weight: 500; }
-.comp-cell.highlight-bg { background: var(--green-dim); }
-
-/* ── FUNCIONALIDADES ── */
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-mid); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); overflow: hidden; margin-top: 3rem; }
-.feature-card { background: var(--card); padding: 2rem; transition: background .15s; }
-.feature-card:hover { background: var(--card2); }
-.feature-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--green-dim); border: 0.5px solid var(--green-border); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 1.25rem; }
-.feature-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
-.feature-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
-
-/* ── COMO FUNCIONA ── */
-.como-section { background: var(--bg2); }
-.como-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-top: 3rem; position: relative; }
-.como-step { background: var(--card); padding: 2.5rem 2rem; position: relative; }
-.step-number { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; color: rgba(57,212,26,0.12); line-height: 1; margin-bottom: 1.25rem; letter-spacing: -0.04em; }
-.step-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 0.75rem; }
-.step-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
-.step-arrow { position: absolute; right: -12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; background: var(--bg2); border: 0.5px solid var(--border-mid); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--green); z-index: 2; }
-
-/* ── PARA QUEM ── */
-.paraquem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 3rem; }
-.paraquem-card { background: var(--card); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); padding: 1.75rem; transition: border-color .15s; }
-.paraquem-card:hover { border-color: var(--green-border); }
-.paraquem-emoji { font-size: 1.75rem; margin-bottom: 1rem; }
-.paraquem-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
-.paraquem-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
-
-/* ── NUMEROS ── */
-.numeros-section { background: var(--bg2); }
-.numeros-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border-mid); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); overflow: hidden; margin-top: 3rem; }
-.numero-card { background: var(--card); padding: 2.5rem 2rem; text-align: center; }
-.numero-value { font-family: 'Space Grotesk', sans-serif; font-size: 2.75rem; font-weight: 700; color: #fff; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.5rem; }
-.numero-value span { color: var(--green); }
-.numero-label { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
-.numero-context { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
-
-/* ── DEPOIMENTO ── */
-.depo-section { }
-.depo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 3rem; }
-.depo-card { background: var(--card); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); padding: 2rem; }
-.depo-quote { font-size: 14px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
-.depo-author { display: flex; align-items: center; gap: 12px; }
-.depo-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--green-dim); border: 0.5px solid var(--green-border); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--green); font-family: 'Space Grotesk', sans-serif; }
-.depo-name { font-size: 13px; font-weight: 500; color: #fff; }
-.depo-role { font-size: 12px; color: var(--text-muted); }
-.depo-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--green); background: var(--green-dim); border: 0.5px solid var(--green-border); padding: 3px 10px; border-radius: 20px; margin-left: auto; }
-
-/* ── FAQ ── */
-.faq-section { background: var(--bg2); }
-.faq-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1px; background: var(--border-mid); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); overflow: hidden; }
-.faq-item { background: var(--card); }
-.faq-question { padding: 1.25rem 1.5rem; font-size: 14px; font-weight: 500; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; user-select: none; }
-.faq-question:hover { color: var(--green); }
-.faq-chevron { font-size: 12px; color: var(--text-muted); transition: transform .2s; flex-shrink: 0; }
-.faq-answer { font-size: 13px; color: var(--text-secondary); line-height: 1.75; padding: 0 1.5rem 1.25rem; display: none; }
-.faq-item.open .faq-answer { display: block; }
-.faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--green); }
-
-/* ── CTA FINAL ── */
-.cta-final { text-align: center; padding: 7rem 1.5rem; position: relative; overflow: hidden; }
-.cta-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(57,212,26,0.06) 0%, transparent 70%); pointer-events: none; }
-.cta-final .section-title { max-width: 640px; margin: 0 auto 1rem; }
-.cta-final .section-sub { margin: 0 auto 2.5rem; }
-
-/* ── FORM SECTION ── */
-.form-section { padding: 6rem 1.5rem; background: var(--bg2); }
-.form-inner { max-width: 560px; margin: 0 auto; }
-.form-card { background: var(--card); border: 0.5px solid var(--border-strong); border-radius: var(--radius-lg); padding: 2.25rem; }
-.form-step { display: none; }
-.form-step.active { display: block; }
-.step-indicator { display: flex; align-items: center; gap: 8px; margin-bottom: 1.75rem; }
-.step-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); transition: background .2s; }
-.step-dot.active { background: var(--green); }
-.step-dot.done { background: rgba(57,212,26,0.4); }
-.step-label { font-size: 12px; color: var(--text-muted); margin-left: auto; }
-.form-group { margin-bottom: 1.25rem; }
-label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; }
-input[type="text"], input[type="email"], input[type="tel"] { width: 100%; background: var(--input-bg); border: 0.5px solid var(--border-strong); border-radius: var(--radius); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; padding: 12px 14px; outline: none; transition: border-color .15s; }
-input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus { border-color: var(--green); }
-input::placeholder { color: var(--text-muted); }
-.option-group { display: flex; flex-direction: column; gap: 8px; }
-.option-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--input-bg); border: 0.5px solid var(--border-strong); border-radius: var(--radius); cursor: pointer; transition: border-color .15s, background .15s; font-size: 14px; color: var(--text-secondary); user-select: none; }
-.option-item:hover { border-color: rgba(57,212,26,0.3); color: var(--text); }
-.option-item.selected { border-color: var(--green); background: var(--green-dim); color: #fff; }
-.option-radio { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-strong); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: border-color .15s; }
-.option-item.selected .option-radio { border-color: var(--green); background: var(--green); }
-.option-item.selected .option-radio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #080808; }
-.conditional-field { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid var(--border); }
-.conditional-field.visible { display: block; }
-.form-btn { width: 100%; background: var(--green); color: #080808; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; padding: 13px; border: none; border-radius: var(--radius); cursor: pointer; margin-top: 1.5rem; transition: opacity .15s; letter-spacing: 0.01em; }
-.form-btn:hover { opacity: .88; }
-.form-btn:disabled { opacity: .4; cursor: not-allowed; }
-.btn-back { background: transparent; border: 0.5px solid var(--border-strong); color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: 13px; padding: 10px 16px; border-radius: var(--radius); cursor: pointer; margin-top: 0.75rem; width: 100%; transition: border-color .15s, color .15s; }
-.btn-back:hover { color: var(--text); }
-.form-error { font-size: 12px; color: #ff5555; margin-top: 6px; display: none; }
-.success-state { display: none; text-align: center; padding: 2rem 1rem; }
-.success-icon { width: 52px; height: 52px; background: var(--green-dim); border: 0.5px solid var(--green-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 22px; }
-.success-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
-.success-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; max-width: 320px; margin: 0 auto; }
-.spinner { width: 14px; height: 14px; border: 2px solid rgba(8,8,8,0.3); border-top-color: #080808; border-radius: 50%; animation: spin .6s linear infinite; display: inline-block; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ── FOOTER ── */
-footer { border-top: 0.5px solid var(--border); padding: 2.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
-.footer-logo-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; opacity: 0.5; }
-.footer-text { font-size: 12px; color: var(--text-muted); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  nav { padding: 1rem 1.25rem; }
-  .nav-cta { display: none; }
-  .hero-logo-mark { height: 190px !important; }
-  .hero-stats { flex-direction: column; }
-  .h-stat { border-right: none; border-bottom: 0.5px solid var(--border-mid); }
-  .h-stat:last-child { border-bottom: none; }
-  .mockup-body { grid-template-columns: 1fr; }
-  .mockup-sidebar { display: none; }
-  .problema-grid { grid-template-columns: 1fr; }
-  .features-grid { grid-template-columns: 1fr; }
-  .como-steps { grid-template-columns: 1fr; }
-  .step-arrow { display: none; }
-  .paraquem-grid { grid-template-columns: 1fr; }
-  .numeros-grid { grid-template-columns: repeat(2, 1fr); }
-  .depo-grid { grid-template-columns: 1fr; }
-  footer { flex-direction: column; text-align: center; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .in,.js .rv,.js .rv-s>*{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="logo"><img src="https://potencialsports.github.io/beta/logo%201.png" alt="Potencial Sports" style="height:30px; width:auto;"><span style="color:#fff; font-family:Space Grotesk,sans-serif; font-size:15px; font-weight:600; letter-spacing:-0.01em;">Potencial Sports</span></div>
-  <div class="nav-right">
-    <span class="nav-badge">BETA ABERTO</span>
-    <a href="#formulario" class="nav-cta">Solicitar acesso</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Potencial Sports, início"><img src="data:image/webp;base64,UklGRmYEAABXRUJQVlA4IFoEAABQGACdASpIAEgAPj0ei0QiIaETPM00IAPEoA1E3MvN/pPFP7qQUHfwwG2a8wH6wfsB2FvQA/oH+A6xP0APLS/Yz4F/2X/cn2WrnH0C/jT2ZziH2h+4/ldyA+5LI9/Svx4yUf960aDj0Y7f1A90j+F/4nlB+df+b7gf8g/p/+T/OD+7fMB7AP2Z9kL9iiwUZVcUs9t4/5VOCdqP7HU0NI8gEXrfXI6aIXIs+rReQOifIqs4AWnyM36ie2t3yqku0P+sy1SsljMrCwQecAD+/qU3Gcwe/lG7Z4PoTYsfKAjB6E7EPw7vGWMKWPwGtWLSvOKJG1L1/4/v2j6f0vrl/0lsuyr/696LKY6WuhjPWBOIL/5uOFfpg0F4a07MmpmHmU/RAFd5En/omz+FZcqmS9TlQFNUI7wxr43t1xXVHkC7/FLq11aAtnPjrH/TXqMjOq8z+EMwIAc7BahKEQphxeSUff+76vJrnvB+MQc2OYhpwKcYpb3lhGlDHsVTkrinj3i2cpWB9yHGDJ1copm4CiWT6HOts2olZSxDEksthtwkdzKcn5M4aU/SWIkEIgXavwAynR0CSUk92VdMamgf/StA8hmEBgoqhtBCS4iipWwyB/WRsgce4w+4BtcXcxUR6RKaOGZ8Cv/bIKdd1r/9dB/eHRfAZ/otDQw3YEroXGHQ+/wshb2L0uRqU1ta+Jit8p98CFSsV4ab6ZsVVmvbXkgTvvDGYXxYai2GY/gkf/Zh6oQtoovZ/mLr/4KmF/5iZGgHtaCP0w5p0Cn3rIf/ZxQf/ukX9gA1rWL0M1/+JjpQ+Zbl5iZxIpPp0/xj9SNayjYn1+jRD4nMQBXvqZBwpYj/MM10PMkEgsW5mH1d7+GRiG+NG6wo48xMvpa2yjcvN4Nnwl5pBwWOG7cc+/30crkuM5BnfSEXLYEppPtfnPLBJEJZSllDAsFOh7LjoTe18wj++SJWwrkK8WXtpxRDbxhNKE6W1hPv5D89tj54LNF6h0OsiW+y1p+jK5Fxgv0qp6lif7C5VfEj1ppdafpuuVOL+m2fOT5xcPy0TIg4i5mh4v0fL7/3h/NPgidH0jp7u+sYCL//4vK2V+acLoeLKCpuMs79qAAB/OPddO69LtTudsYOzeI2Jz+DBNehkvH91Q4/sXHIup/GGoOHAnYj0pnmi9tW1CtVyIoMkWWsmsCzQE4Tp6EY2VOlo+bS9uti42X0lzYe1Wx6nwoqfvvp9PzPm51vhn2s6uZlaya6a6B0qECzfYHZMbv7K5puhvrBT6dxhWZscoc+TwnVanyksk3/lqh67m+LRlr2GkI0RoKJZ0deAKKH7ExnpMzX5SE2KQtDkGZzVPWwy2Hf3wwbi5V5OjQLsqDYB14N6LS0Z7leQx6T1kxdc0Rgz1zYvJLBCqbdK9BCvwZUszMW2qv+INgq8lzIAuG1Z55R3hW/5m3wOA04AgXIvITrvzv7NGvsti09HaXts5oAAAAA" alt="" width="34" height="34">Potencial <span>Sports</span></a>
+    <span class="pill"><span class="dot"></span>Beta aberto</span>
+    <span class="spacer"></span>
+    <a class="login" href="https://potencialsports.github.io/Analise-desempenho/" target="_blank" rel="noopener">Entrar</a>
+    <a class="btn btn-primary btn-sm" href="#teste" data-cta="topo">Quero testar</a>
   </div>
-</nav>
+</header>
 
+<main>
 <!-- HERO -->
 <section class="hero">
-  <canvas class="hero-grid-canvas" id="heroCanvas"></canvas>
-  <div class="hero-glow"></div>
-  <div class="hero-content">
-  <img src="https://potencialsports.github.io/beta/logo%203.png" alt="Potencial Sports" class="hero-logo-mark" style="height:min(440px, 32vw); width:auto; margin-bottom:1.5rem;">
-  <p class="hero-eyebrow">Análise de desempenho com IA</p>
-  <h1 class="hero-title">
-    Relatórios profissionais.<br>
-    <span class="accent">Em 8 minutos.</span><br>
-    <span class="dim">Não em 3 horas.</span>
-  </h1>
-  <p class="hero-sub">Plataforma com Inteligência Artificial para analistas de desempenho que já sabem o que fazem e precisam de uma ferramenta que acompanhe o ritmo do trabalho.</p>
-  <div class="hero-actions">
-    <a href="#formulario" class="btn-primary">Solicitar acesso beta</a>
-    <a href="#como-funciona" class="btn-ghost">Ver como funciona</a>
+  <div class="pitch" aria-hidden="true">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#1f2833" stroke-width="1.5">
+      <rect x="120" y="60" width="960" height="580" rx="4"/>
+      <line x1="600" y1="60" x2="600" y2="640"/>
+      <circle cx="600" cy="350" r="92"/>
+      <circle cx="600" cy="350" r="4" fill="#1f2833"/>
+      <rect x="120" y="200" width="150" height="300"/><rect x="120" y="275" width="55" height="150"/>
+      <rect x="930" y="200" width="150" height="300"/><rect x="1025" y="275" width="55" height="150"/>
+      <path d="M270 290a70 70 0 0 1 0 120M930 290a70 70 0 0 0 0 120"/>
+    </svg>
   </div>
-  <div class="hero-stats">
-    <div class="h-stat">
-      <div class="h-stat-num"><span data-count="8">0</span>min</div>
-      <div class="h-stat-label">por relatório completo</div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow in">Programa beta · para analistas de desempenho</p>
+      <h1 class="in d1">Dados do jogo viram <em>relatório profissional</em> em minutos.</h1>
+      <p class="lede in d2">A Potencial Sports organiza métricas técnicas, físicas e táticas e devolve score, radar por posição e um relatório pronto para a comissão. Estamos chamando analistas para testar e dizer o que falta.</p>
+      <div class="hero-cta in d3">
+        <a href="#teste" class="btn btn-primary" data-cta="hero">Quero testar a plataforma <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a href="#como" class="btn btn-ghost">Como funciona</a>
+      </div>
+      <p class="hero-note in d4"><i class="ti ti-discount-check" aria-hidden="true"></i>Acesso Pro gratuito durante o beta. Em português, feito para o futebol brasileiro.</p>
     </div>
-    <div class="h-stat">
-      <div class="h-stat-num"><span data-count="6">0</span>+</div>
-      <div class="h-stat-label">tipos de análise</div>
-    </div>
-    <div class="h-stat">
-      <div class="h-stat-num"><span data-count="100">0</span>%</div>
-      <div class="h-stat-label">em português</div>
-    </div>
-    <div class="h-stat">
-      <div class="h-stat-num">IA</div>
-      <div class="h-stat-label">em cada relatório</div>
-    </div>
-  </div>
-  </div>
-</section>
 
-<!-- MACBOOK SCROLL EXPERIENCE -->
-<div class="mac-scroll-wrap" id="macScrollWrap">
-  <div class="mac-sticky">
-    <div class="mac-ambient-glow"></div>
-    <p class="mac-scroll-hint" id="macScrollHint">role para abrir ↓</p>
-    <div class="mac-stage" id="macStage">
-      <div class="mac-laptop">
-        <div class="mac-lid" id="macLid">
-          <div class="mac-screen">
-            <div class="mac-notch"></div>
-            <div class="mac-menubar">
-              <span class="mb-dot"></span>
-              <span class="mb-title">Potencial Sports</span>
-              <span class="mb-right"><span class="mb-icon">Wi-Fi</span><span class="mb-icon" id="macClock">09:41</span></span>
-            </div>
-            <div class="mac-screen-body">
-              <div class="mockup-body">
-                <div class="mockup-sidebar">
-                  <div class="sidebar-logo"><img src="https://potencialsports.github.io/beta/logo%201.png" alt="Potencial Sports" style="height:22px; width:auto; filter: brightness(0) invert(1);"></div>
-                  <div class="sidebar-item active"><span class="si-dot"></span>Análise Individual</div>
-                  <div class="sidebar-item"><span class="si-dot"></span>Análise Coletiva</div>
-                  <div class="sidebar-item"><span class="si-dot"></span>Prospecção</div>
-                  <div class="sidebar-item"><span class="si-dot"></span>Pré-jogo</div>
-                  <div class="sidebar-item"><span class="si-dot"></span>Pós-jogo</div>
-                  <div class="sidebar-item"><span class="si-dot"></span>Análise de Vídeo</div>
-                  <div class="sidebar-item"><span class="si-dot"></span>Dashboard</div>
-                </div>
-                <div class="mockup-main">
-                  <div class="mockup-header">
-                    <div class="mockup-title">Análise Individual — Atleta</div>
-                    <div class="mockup-tag">IA ativa</div>
-                  </div>
-                  <div class="mockup-grid">
-                    <div class="mockup-card glow-card">
-                      <div class="mc-label">Duelos ganhos</div>
-                      <div class="mc-value green">74%</div>
-                      <div class="mc-sub">↑ 8% vs último jogo</div>
-                    </div>
-                    <div class="mockup-card glow-card">
-                      <div class="mc-label">Passes progressivos</div>
-                      <div class="mc-value">23</div>
-                      <div class="mc-sub">Top 15% da posição</div>
-                    </div>
-                    <div class="mockup-card glow-card">
-                      <div class="mc-label">xG gerado</div>
-                      <div class="mc-value green">1.8</div>
-                      <div class="mc-sub">2 finalizações no alvo</div>
-                    </div>
-                  </div>
-                  <div class="mockup-report reveal" id="macReport">
-                    <div class="report-header">
-                      <div class="report-title">Relatório gerado por IA</div>
-                      <div class="report-badge">concluído</div>
-                    </div>
-                    <div class="report-lines">
-                      <div class="report-line w100" style="height: 7px;"><span class="fill"></span></div>
-                      <div class="report-line w85"><span class="fill"></span></div>
-                      <div class="report-line w90"><span class="fill"></span></div>
-                      <div class="report-line w70"><span class="fill"></span></div>
-                      <div class="report-line w60"><span class="fill"></span></div>
-                    </div>
-                    <div class="timer-badge">⚡ Relatório completo em 8 minutos</div>
-                  </div>
-                </div>
-              </div>
+    <div class="in d5">
+      <div class="report" id="report">
+        <div class="float-chip fc1"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>Radar ajustado à posição</div>
+        <div class="float-chip fc2"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Exporta em PDF</div>
+        <div class="report-head">
+          <div class="avatar"><i class="ti ti-user" aria-hidden="true"></i></div>
+          <div class="rh-txt">
+            <div class="rh-name">Lateral direito · Sub-20</div>
+            <div class="rh-meta">Perfil: apoio ofensivo · últimos 5 jogos</div>
+          </div>
+          <span class="status" id="rstatus"><span class="spin"></span><span id="rstatusTxt">Gerando</span></span>
+        </div>
+        <div class="report-body">
+          <svg class="radar" viewBox="0 0 168 168" role="img" aria-label="Radar de exemplo com seis categorias">
+            <g fill="none" stroke="#2a3542" stroke-width="1">
+              <polygon points="84,22 137.7,53 137.7,115 84,146 30.3,115 30.3,53"/>
+              <polygon points="84,43 119.8,63.7 119.8,104.3 84,125 48.2,104.3 48.2,63.7"/>
+              <polygon points="84,63.5 101.8,73.8 101.8,94.2 84,104.5 66.2,94.2 66.2,73.8"/>
+              <line x1="84" y1="84" x2="84" y2="22"/><line x1="84" y1="84" x2="137.7" y2="53"/><line x1="84" y1="84" x2="137.7" y2="115"/>
+              <line x1="84" y1="84" x2="84" y2="146"/><line x1="84" y1="84" x2="30.3" y2="115"/><line x1="84" y1="84" x2="30.3" y2="53"/>
+            </g>
+            <polygon class="shape" points="84,29.4 131.2,56.8 118.5,103.9 84,121.8 52.9,102 41.8,59.6" fill="rgba(57,212,26,.18)" stroke="#39d41a" stroke-width="2" stroke-linejoin="round"/>
+            <g font-family="Barlow" font-size="9" fill="#94a0b0" text-anchor="middle">
+              <text x="84" y="14">Físico</text><text x="150" y="50">Ataque</text><text x="150" y="124">Passe</text>
+              <text x="84" y="162">Defesa</text><text x="18" y="124">Duelos</text><text x="18" y="50">Tática</text>
+            </g>
+          </svg>
+          <div>
+            <div class="score"><b class="num" id="rscore">0</b><span>score geral</span></div>
+            <div class="bars">
+              <div class="bar"><span>Físico</span><span class="t"><i data-w="88"></i></span><b class="num">88</b></div>
+              <div class="bar"><span>Ataque</span><span class="t"><i data-w="82"></i></span><b class="num">82</b></div>
+              <div class="bar"><span>Duelos</span><span class="t"><i class="mid" data-w="61"></i></span><b class="num">61</b></div>
             </div>
           </div>
         </div>
-        <div class="mac-base">
-          <div class="mac-keyboard-deck">
-            <div class="mac-trackpad"></div>
-          </div>
+        <div class="report-text">
+          <div class="lbl">Leitura da IA</div>
+          <span id="rtext"></span><span class="caret" aria-hidden="true"></span>
         </div>
-        <div class="mac-shadow"></div>
+        <div class="report-foot">
+          <small>Exemplo ilustrativo</small>
+          <button class="regen" id="regen" type="button"><i class="ti ti-refresh" aria-hidden="true"></i>Gerar de novo</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="divider"></div>
+<!-- LINKS RÁPIDOS -->
+<section class="quick" aria-label="Links rápidos">
+  <div class="wrap quick-list rv-s">
+    <a class="qlink main" href="#teste" data-cta="link-beta">
+      <span class="qi"><i class="ti ti-flask" aria-hidden="true"></i></span>
+      <span class="qt"><b>Quero ser tester</b><small>Vagas abertas no programa beta</small></span>
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </a>
+    <a class="qlink" href="https://potencialsports.github.io/Analise-desempenho/" target="_blank" rel="noopener">
+      <span class="qi"><i class="ti ti-login-2" aria-hidden="true"></i></span>
+      <span class="qt"><b>Já sou tester</b><small>Entrar na plataforma</small></span>
+      <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+    </a>
+    <a class="qlink" href="mailto:contatopotencialsports@gmail.com?subject=Potencial%20Sports">
+      <span class="qi"><i class="ti ti-mail" aria-hidden="true"></i></span>
+      <span class="qt"><b>Falar com a equipe</b><small>contatopotencialsports@gmail.com</small></span>
+      <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
 
 <!-- PROBLEMA -->
-<section class="problema-section">
-  <div class="section-inner reveal">
-    <div class="problema-grid">
-      <div>
-        <p class="section-label">O problema real</p>
-        <h2 class="section-title">O analista brasileiro trabalha com o que tem disponível.</h2>
-        <p class="section-sub">Não é falta de competência. É falta de ferramenta pensada para a realidade daqui.</p>
-        <div class="problema-list">
-          <div class="problema-item">
-            <div class="problema-icon">⏱</div>
-            <div class="problema-text">
-              <strong>3 a 5 horas por relatório</strong>
-              Coleta manual de dado, organização em planilha, escrita do relatório do zero. Em toda partida.
-            </div>
-          </div>
-          <div class="problema-item">
-            <div class="problema-icon">🌐</div>
-            <div class="problema-text">
-              <strong>Ferramentas em inglês e caras</strong>
-              As plataformas internacionais existem. São inacessíveis para a maioria dos clubes brasileiros.
-            </div>
-          </div>
-          <div class="problema-item">
-            <div class="problema-icon">📋</div>
-            <div class="problema-text">
-              <strong>Processos fragmentados</strong>
-              Wyscout aqui, planilha ali, Word no final. Sem integração, sem padrão, sem velocidade.
-            </div>
-          </div>
-        </div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">O dia a dia do analista</p>
+      <h2>Menos tempo montando planilha. Mais tempo analisando.</h2>
+      <p>Não falta competência ao analista brasileiro. Falta uma ferramenta que entenda o trabalho daqui, em português, sem custar o orçamento do clube.</p>
+    </div>
+    <div class="versus rv-s">
+      <div class="vcol">
+        <h3><i class="ti ti-clock-hour-4" aria-hidden="true"></i>Como costuma ser</h3>
+        <div class="big">Horas por relatório</div>
+        <ul>
+          <li><i class="ti ti-point" aria-hidden="true"></i>Dado de vídeo, scout e GPS espalhado em vários lugares</li>
+          <li><i class="ti ti-point" aria-hidden="true"></i>Planilha montada na mão e texto escrito do zero</li>
+          <li><i class="ti ti-point" aria-hidden="true"></i>Ferramentas de fora, em inglês e caras para a maioria dos clubes</li>
+        </ul>
       </div>
-      <div>
-        <div class="comparativo reveal">
-          <div class="comp-header">
-            <div class="comp-col-label">Tarefa</div>
-            <div class="comp-col-label">Método tradicional</div>
-            <div class="comp-col-label highlight">Potencial Sports</div>
-          </div>
-          <div class="comp-row">
-            <div class="comp-cell feature">Relatório individual</div>
-            <div class="comp-cell bad">3 a 5 horas</div>
-            <div class="comp-cell good highlight-bg">8 minutos</div>
-          </div>
-          <div class="comp-row">
-            <div class="comp-cell feature">Análise pré-jogo</div>
-            <div class="comp-cell bad">2 a 4 horas</div>
-            <div class="comp-cell good highlight-bg">15 minutos</div>
-          </div>
-          <div class="comp-row">
-            <div class="comp-cell feature">Relatório pós-jogo</div>
-            <div class="comp-cell bad">4 a 6 horas</div>
-            <div class="comp-cell good highlight-bg">12 minutos</div>
-          </div>
-          <div class="comp-row">
-            <div class="comp-cell feature">Prospecção de atleta</div>
-            <div class="comp-cell bad">Horas de pesquisa</div>
-            <div class="comp-cell good highlight-bg">Centralizado</div>
-          </div>
-          <div class="comp-row">
-            <div class="comp-cell feature">Idioma</div>
-            <div class="comp-cell bad">Inglês</div>
-            <div class="comp-cell good highlight-bg">Português</div>
-          </div>
-          <div class="comp-row">
-            <div class="comp-cell feature">Custo</div>
-            <div class="comp-cell bad">Alto</div>
-            <div class="comp-cell good highlight-bg">Acessível</div>
-          </div>
-        </div>
+      <div class="vcol now">
+        <h3><i class="ti ti-bolt" aria-hidden="true"></i>Com a Potencial Sports</h3>
+        <div class="big">Minutos por relatório</div>
+        <ul>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Formulários pensados por analistas, com o que você já coleta</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Score, radar por posição e texto técnico gerados por IA</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Exporte em PDF ou TXT e apresente sem retrabalho</li>
+        </ul>
       </div>
+    </div>
+    <div class="cta-band rv">
+      <p><strong>Quer ver isso no seu fluxo de trabalho?</strong> Teste com dados reais de um atleta ou de um jogo seu.</p>
+      <a href="#teste" class="btn btn-primary" data-cta="problema">Quero testar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
 
-<!-- CTA INTERMEDIÁRIO -->
-<div style="text-align:center; padding: 3rem 1.5rem; background: var(--bg2); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);">
-  <p style="font-size:14px; color: var(--text-secondary); margin-bottom: 1rem;">Vagas limitadas para o programa beta.</p>
-  <a href="#formulario" class="btn-primary">Solicitar acesso agora</a>
-</div>
-
-<!-- FUNCIONALIDADES -->
-<section>
-  <div class="section-inner reveal">
-    <p class="section-label">Plataforma completa</p>
-    <h2 class="section-title">Tudo que o analista precisa em um só lugar.</h2>
-    <p class="section-sub">Seis módulos integrados, cada um com IA acelerando o processo sem abrir mão da profundidade técnica.</p>
-    <div class="features-grid reveal-stagger">
-      <div class="feature-card glow-card">
-        <div class="feature-icon">👤</div>
-        <div class="feature-title">Análise Individual</div>
-        <div class="feature-desc">Relatório completo de desempenho de atleta com métricas técnicas, físicas e táticas. Comparativo entre períodos e score de desempenho automatizado.</div>
-      </div>
-      <div class="feature-card glow-card">
-        <div class="feature-icon">🏟</div>
-        <div class="feature-title">Análise Coletiva</div>
-        <div class="feature-desc">Visão tática do time por setor. Análise de formação, pressing, duelos coletivos e padrões de jogo com narrativa gerada por IA.</div>
-      </div>
-      <div class="feature-card glow-card">
-        <div class="feature-icon">🔍</div>
-        <div class="feature-title">Prospecção</div>
-        <div class="feature-desc">Organize, filtre e compare atletas por posição, métricas e perfil. Monte fichas técnicas completas para apresentar à comissão.</div>
-      </div>
-      <div class="feature-card glow-card">
-        <div class="feature-icon">📋</div>
-        <div class="feature-title">Pré-jogo</div>
-        <div class="feature-desc">Preparação tática estruturada. Análise do adversário, pontos fortes e vulnerabilidades, plano de jogo e recomendações para a comissão técnica.</div>
-      </div>
-      <div class="feature-card glow-card">
-        <div class="feature-icon">📊</div>
-        <div class="feature-title">Pós-jogo</div>
-        <div class="feature-desc">Relatório completo da partida com análise por setor, destaques individuais, comparativo com o plano de jogo e próximos passos.</div>
-      </div>
-      <div class="feature-card glow-card">
-        <div class="feature-icon">📺</div>
-        <div class="feature-title">Análise de Vídeo</div>
-        <div class="feature-desc">Estruture sua análise de vídeo com marcações táticas, identificação de padrões e geração de relatório qualitativo a partir das observações.</div>
-      </div>
+<!-- MÓDULOS -->
+<section class="sec" id="modulos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Plataforma</p>
+      <h2>Tudo o que o analista entrega, num lugar só.</h2>
+      <p>Toque em cada módulo para ver o que ele devolve.</p>
+    </div>
+    <div class="mods rv">
+      <div class="mod-tabs" role="tablist" aria-label="Módulos da plataforma" id="modTabs"></div>
+      <div class="mod-panel" role="tabpanel" id="modPanel" aria-live="polite"></div>
+    </div>
+    <div class="cta-band rv">
+      <p><strong>Qual módulo faria mais diferença no seu trabalho?</strong> Teste e conte pra gente. É isso que define as próximas versões.</p>
+      <a href="#teste" class="btn btn-primary" data-cta="modulos">Testar os módulos <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
-
-<div class="divider"></div>
 
 <!-- COMO FUNCIONA -->
-<section class="como-section" id="como-funciona">
-  <div class="section-inner reveal">
-    <p class="section-label">Processo</p>
-    <h2 class="section-title">Como funciona na prática.</h2>
-    <p class="section-sub">Três passos do dado ao relatório profissional pronto para a comissão técnica.</p>
-    <div class="como-steps reveal-stagger">
-      <div class="como-step glow-card">
-        <div class="step-number">01</div>
-        <div class="step-title">Insira os dados da partida</div>
-        <div class="step-desc">Coloque as métricas do atleta ou do time. Dados físicos, técnicos e táticos. A plataforma aceita o que você já coleta hoje.</div>
-        <div class="step-arrow">→</div>
+<section class="sec" id="como">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Como funciona</p>
+      <h2>Três passos do dado ao relatório.</h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="track" aria-hidden="true"><i></i></div>
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Preencha o que você já tem</h3>
+        <p>Métricas de vídeo, planilha de scout ou GPS. Nem todo campo é obrigatório, e a posição e o perfil ajustam o formulário.</p>
       </div>
-      <div class="como-step glow-card">
-        <div class="step-number">02</div>
-        <div class="step-title">A IA processa e analisa</div>
-        <div class="step-desc">O sistema interpreta os dados, identifica padrões, compara com períodos anteriores e estrutura o relatório com linguagem técnica profissional.</div>
-        <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>A IA organiza e interpreta</h3>
+        <p>Pontos fortes, pontos de atenção e recomendações em linguagem técnica, com score e radar da posição.</p>
       </div>
-      <div class="como-step glow-card">
-        <div class="step-number">03</div>
-        <div class="step-title">Relatório pronto em minutos</div>
-        <div class="step-desc">Visão geral, métricas principais, análise técnica, pontos fortes, pontos de atenção e recomendações. Tudo estruturado e pronto para apresentar.</div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Apresente sem retrabalho</h3>
+        <p>Exporte em PDF com radar, em TXT ou copie. Tudo fica salvo no histórico da sua conta.</p>
       </div>
+    </div>
+    <div class="cta-band rv">
+      <p><strong>Leva poucos minutos para gerar o primeiro relatório.</strong> Entre no beta e faça o teste com um atleta seu.</p>
+      <a href="#teste" class="btn btn-primary" data-cta="como">Gerar meu primeiro relatório <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
-
-<!-- CTA INTERMEDIÁRIO 2 -->
-<div style="text-align:center; padding: 3rem 1.5rem; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);">
-  <p style="font-size:14px; color: var(--text-secondary); margin-bottom: 1rem;">Seja um dos primeiros analistas a usar a plataforma.</p>
-  <a href="#formulario" class="btn-primary">Quero meu acesso beta</a>
-</div>
 
 <!-- PARA QUEM -->
-<section>
-  <div class="section-inner reveal">
-    <p class="section-label">Para quem é</p>
-    <h2 class="section-title">Feito para quem vive análise de desempenho.</h2>
-    <p class="section-sub">Não importa o contexto. Se você trabalha com dado para tomar decisão no futebol, a Potencial Sports foi feita para você.</p>
-    <div class="paraquem-grid reveal-stagger">
-      <div class="paraquem-card glow-card">
-        <div class="paraquem-emoji">⚽</div>
-        <div class="paraquem-title">Analistas de clube</div>
-        <div class="paraquem-desc">Profissionais que trabalham com comissão técnica e precisam entregar análises com velocidade e qualidade profissional em cada partida.</div>
-      </div>
-      <div class="paraquem-card glow-card">
-        <div class="paraquem-emoji">🔭</div>
-        <div class="paraquem-title">Scouts e prospectores</div>
-        <div class="paraquem-desc">Quem busca e avalia atletas e precisa de uma ferramenta para organizar fichas, comparar perfis e apresentar relatórios para a diretoria.</div>
-      </div>
-      <div class="paraquem-card glow-card">
-        <div class="paraquem-emoji">📚</div>
-        <div class="paraquem-title">Analistas em formação</div>
-        <div class="paraquem-desc">Profissionais que estão construindo portfólio e precisam de uma plataforma que eleve a qualidade dos relatórios desde o início da carreira.</div>
-      </div>
-      <div class="paraquem-card glow-card">
-        <div class="paraquem-emoji">🏫</div>
-        <div class="paraquem-title">Categorias de base</div>
-        <div class="paraquem-desc">Clubes e escolas que precisam de análise de desempenho estruturada para desenvolver atletas com acompanhamento individual e coletivo.</div>
-      </div>
-      <div class="paraquem-card glow-card">
-        <div class="paraquem-emoji">🎓</div>
-        <div class="paraquem-title">Universidades e cursos</div>
-        <div class="paraquem-desc">Instituições de ensino que querem oferecer uma ferramenta real de mercado para alunos em formação na área de análise esportiva.</div>
-      </div>
-      <div class="paraquem-card glow-card">
-        <div class="paraquem-emoji">🤝</div>
-        <div class="paraquem-title">Consultores esportivos</div>
-        <div class="paraquem-desc">Profissionais autônomos que atendem múltiplos clientes e precisam de escala e padronização na produção de relatórios profissionais.</div>
-      </div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Para quem é</p>
+      <h2>Para quem usa dado para decidir no futebol.</h2>
+    </div>
+    <div class="who rv-s">
+      <div class="who-card"><i class="ti ti-building-stadium" aria-hidden="true"></i><h3>Analistas de clube</h3><p>Entregas para a comissão técnica a cada jogo, com velocidade e padrão profissional.</p></div>
+      <div class="who-card"><i class="ti ti-user-search" aria-hidden="true"></i><h3>Scouts e prospecção</h3><p>Fichas de atletas comparáveis e um parecer pronto para levar à diretoria.</p></div>
+      <div class="who-card"><i class="ti ti-school" aria-hidden="true"></i><h3>Analistas em formação</h3><p>Pratique com uma ferramenta de mercado e monte um portfólio com relatórios de verdade.</p></div>
+      <div class="who-card"><i class="ti ti-ball-football" aria-hidden="true"></i><h3>Categorias de base</h3><p>Acompanhamento individual e coletivo para desenvolver atletas com método.</p></div>
+      <div class="who-card"><i class="ti ti-heartbeat" aria-hidden="true"></i><h3>Preparação física</h3><p>Carga de GPS e alerta de risco de lesão lado a lado com o desempenho.</p></div>
+      <div class="who-card"><i class="ti ti-briefcase" aria-hidden="true"></i><h3>Consultores</h3><p>Vários clientes, um padrão de relatório. Escala sem perder qualidade.</p></div>
+    </div>
+    <div class="cta-band rv">
+      <p><strong>Se você se viu em algum desses perfis, a vaga é sua para pedir.</strong> Estudante também pode, e é bem-vindo.</p>
+      <a href="#teste" class="btn btn-primary" data-cta="perfis">Sou analista, quero testar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- NÚMEROS -->
-<section class="numeros-section">
-  <div class="section-inner reveal">
-    <p class="section-label">O impacto em números</p>
-    <h2 class="section-title">O tempo que você recupera é o tempo que você usa para analisar melhor.</h2>
-    <div class="numeros-grid reveal-stagger">
-      <div class="numero-card glow-card">
-        <div class="numero-value"><span data-count="90">0</span>%</div>
-        <div class="numero-label">de redução no tempo de produção de relatórios</div>
-        <div class="numero-context">De 3 horas para 8 minutos</div>
+<!-- ACORDO DO TESTER -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">O combinado do beta</p>
+      <h2>Você testa de graça. A gente constrói com o que você disser.</h2>
+    </div>
+    <div class="deal rv">
+      <div class="deal-col">
+        <h3><i class="ti ti-gift" aria-hidden="true"></i>O que você recebe</h3>
+        <ol>
+          <li><span class="k">1</span><span><b>Acesso Pro gratuito</b>Todos os módulos liberados durante o beta.</span></li>
+          <li><span class="k">2</span><span><b>Condições especiais no lançamento</b>Quem testa agora tem vantagem na versão final.</span></li>
+          <li><span class="k">3</span><span><b>Voz no produto</b>Sua sugestão entra direto na fila das próximas versões.</span></li>
+        </ol>
       </div>
-      <div class="numero-card glow-card">
-        <div class="numero-value"><span data-count="6">0</span>+</div>
-        <div class="numero-label">tipos de análise em uma só plataforma</div>
-        <div class="numero-context">Individual, coletiva, pré, pós e mais</div>
+      <div class="deal-col">
+        <h3><i class="ti ti-message-2" aria-hidden="true"></i>O que pedimos</h3>
+        <ol>
+          <li><span class="k">1</span><span><b>Use num caso real</b>Um atleta, um adversário ou um jogo que você esteja analisando.</span></li>
+          <li><span class="k">2</span><span><b>Avalie cada relatório</b>As estrelas de 1 a 5 levam dois segundos.</span></li>
+          <li><span class="k">3</span><span><b>Conte o que falta</b>Pela aba Feedback: o que funcionou, o que travou, o que você precisa.</span></li>
+        </ol>
       </div>
-      <div class="numero-card glow-card">
-        <div class="numero-value"><span>1ª</span></div>
-        <div class="numero-label">plataforma de análise com IA em português para o futebol brasileiro</div>
-        <div class="numero-context">Feita aqui, para o futebol daqui</div>
-      </div>
-      <div class="numero-card glow-card">
-        <div class="numero-value"><span>∞</span></div>
-        <div class="numero-label">relatórios que você pode gerar sem limite de uso</div>
-        <div class="numero-context">Sem custo por relatório</div>
-      </div>
+    </div>
+    <div class="cta-band rv">
+      <p><strong>Topa o combinado?</strong> Seu feedback é o que mais pesa nesta fase.</p>
+      <a href="#teste" class="btn btn-primary" data-cta="combinado">Topo, quero entrar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
 
-<!-- DEPOIMENTOS -->
-<section class="depo-section">
-  <div class="section-inner reveal">
-    <p class="section-label">Beta testers</p>
-    <h2 class="section-title">Quem está usando desde o início.</h2>
-    <p class="section-sub">Analistas reais testando em situações reais de trabalho.</p>
-    <div class="depo-grid reveal-stagger">
-      <div class="depo-card glow-card">
-        <p class="depo-quote">"A diferença de tempo é absurda. O que eu levava horas para montar, a plataforma estrutura em minutos. Sobra tempo para o que realmente importa: interpretar e recomendar."</p>
-        <div class="depo-author">
-          <div class="depo-avatar">L</div>
-          <div>
-            <div class="depo-name">Luis Eduardo Mucciaroni</div>
-            <div class="depo-role">Analista em formação — Laboratório do Futebol</div>
-          </div>
-          <div class="depo-badge">✓ Beta</div>
-        </div>
-      </div>
-      <div class="depo-card glow-card">
-        <p class="depo-quote">"Finalmente uma ferramenta em português que entende a realidade do futebol brasileiro. Não precisei adaptar nada, já chegou falando a minha língua."</p>
-        <div class="depo-author">
-          <div class="depo-avatar">A</div>
-          <div>
-            <div class="depo-name">Analista beta</div>
-            <div class="depo-role">Categorias de base — Beta tester</div>
-          </div>
-          <div class="depo-badge">✓ Beta</div>
-        </div>
-      </div>
-    </div>
+<!-- DEPOIMENTO -->
+<section class="sec">
+  <div class="wrap">
+    <blockquote class="quote rv">
+      <p>“A diferença de tempo é absurda. O que eu levava horas para montar, a plataforma estrutura em minutos. Sobra tempo para o que realmente importa: interpretar e recomendar.”</p>
+      <footer><b>Luis Eduardo Mucciaroni</b> · analista em formação, Laboratório do Futebol · tester do beta</footer>
+    </blockquote>
   </div>
 </section>
-
-<!-- CTA INTERMEDIÁRIO 3 -->
-<div style="text-align:center; padding: 3rem 1.5rem; background: var(--bg2); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);">
-  <p style="font-size:14px; color: var(--text-secondary); margin-bottom: 1rem;">Vagas limitadas. Analisamos cada perfil individualmente.</p>
-  <a href="#formulario" class="btn-primary">Garantir minha vaga no beta</a>
-</div>
 
 <!-- FAQ -->
-<section class="faq-section">
-  <div class="section-inner reveal">
-    <p class="section-label">Dúvidas frequentes</p>
-    <h2 class="section-title">Perguntas que todo analista faz.</h2>
-    <div class="faq-list reveal">
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">O acesso beta é gratuito? <span class="faq-chevron">▼</span></div>
-        <div class="faq-answer">Sim. O programa beta é totalmente gratuito. Em troca, esperamos feedback honesto sobre a experiência de uso. Isso é o que vai moldar o produto antes do lançamento oficial.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">Preciso ter conhecimento técnico avançado para usar? <span class="faq-chevron">▼</span></div>
-        <div class="faq-answer">A plataforma foi feita para analistas que já sabem o que fazem. Você não precisa aprender análise de desempenho. Só precisa inserir os dados que já coleta hoje e a IA cuida do resto.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">Quais tipos de análise estão disponíveis no beta? <span class="faq-chevron">▼</span></div>
-        <div class="faq-answer">No beta estão disponíveis: Análise Individual, Análise Coletiva, Prospecção de Atletas, Pré-jogo, Pós-jogo e Análise de Vídeo. Além do Dashboard do elenco.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">Posso usar para qualquer categoria ou nível? <span class="faq-chevron">▼</span></div>
-        <div class="faq-answer">Sim. A plataforma funciona para futebol profissional, categorias de base, escolinhas e qualquer contexto onde exista análise de desempenho. A lógica é a mesma, o contexto muda.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">Todos que solicitarem acesso serão aprovados? <span class="faq-chevron">▼</span></div>
-        <div class="faq-answer">Não. Analisamos cada perfil individualmente para garantir que o beta tenha analistas que vão usar a plataforma em situações reais de trabalho. Quem não for aprovado nesta fase entra na lista de espera.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">Quando será o lançamento oficial? <span class="faq-chevron">▼</span></div>
-        <div class="faq-answer">O lançamento oficial está previsto após o período beta. Quem participar do beta terá condições especiais de acesso na versão final da plataforma.</div>
-      </div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Dúvidas</p>
+      <h2>Perguntas que todo analista faz.</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>O beta é gratuito mesmo?<i class="ti ti-plus" aria-hidden="true"></i></summary><div class="a">Sim. Durante o beta o acesso Pro é liberado sem custo. Em troca, pedimos feedback honesto sobre o uso. Os preços da versão final ainda não foram definidos, e quem participa do beta terá condições especiais no lançamento.</div></details>
+      <details><summary>Preciso ser profissional de clube?<i class="ti ti-plus" aria-hidden="true"></i></summary><div class="a">Não. Analistas de clube, scouts, consultores e estudantes podem pedir acesso. O importante é usar a plataforma em uma análise real e contar como foi.</div></details>
+      <details><summary>Quais módulos estão disponíveis?<i class="ti ti-plus" aria-hidden="true"></i></summary><div class="a">Análise de atleta, análise de clube, prospecção, histórico, dashboard de elenco, pré-jogo, bola parada, análise de vídeo e risco de lesão por carga de GPS.</div></details>
+      <details><summary>Funciona no celular?<i class="ti ti-plus" aria-hidden="true"></i></summary><div class="a">Funciona, mas a melhor experiência é no navegador do computador, porque alguns formulários ficam mais confortáveis numa tela maior.</div></details>
+      <details><summary>Serve para base e para outras categorias?<i class="ti ti-plus" aria-hidden="true"></i></summary><div class="a">Sim. Profissional, base ou escolinha: a lógica da análise é a mesma, e a posição e o perfil do atleta ajustam o que a IA observa.</div></details>
+      <details><summary>O que acontece depois que eu me inscrever?<i class="ti ti-plus" aria-hidden="true"></i></summary><div class="a">Você recebe um email de confirmação e já pode criar sua conta na plataforma. A equipe acompanha cada inscrição e entra em contato se precisar de algo.</div></details>
+    </div>
+    <div class="cta-band rv">
+      <p><strong>Ficou alguma dúvida?</strong> Entre no beta e pergunte pela aba Feedback, ou mande um email para a equipe.</p>
+      <a href="#teste" class="btn btn-primary" data-cta="faq">Quero testar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
-
-<!-- CTA FINAL -->
-<section class="cta-final" style="position:relative;">
-  <div class="cta-glow"></div>
-  <img src="https://potencialsports.github.io/beta/logo%203.png" alt="Potencial Sports" style="height:56px; width:auto; margin-bottom:2rem; opacity:0.9; filter: drop-shadow(0 0 20px rgba(57,212,26,0.2)); position:relative; z-index:1;">
-  <p class="section-label" style="justify-content:center; display:flex;">Programa beta</p>
-  <h2 class="section-title">O analista que chegar primeiro vai sair na frente.</h2>
-  <p class="section-sub">A janela está aberta. Vagas limitadas. Analisamos cada perfil antes de liberar o acesso.</p>
-  <a href="#formulario" class="btn-primary pulse-cta" style="font-size:15px; padding: 15px 32px;">Solicitar acesso beta agora</a>
-</section>
-
-<div class="divider"></div>
 
 <!-- FORMULÁRIO -->
-<section class="form-section" id="formulario">
-  <div class="form-inner">
-    <p class="section-label">Acesso beta</p>
-    <h2 class="section-title" style="font-size:1.75rem;">Solicite seu acesso</h2>
-    <p class="section-sub" style="font-size:14px; margin-bottom: 2rem;">Analisamos cada perfil individualmente. Preencha as informações abaixo e retornamos em breve.</p>
-    <div class="form-card">
-      <!-- STEP 1 -->
-      <div class="form-step active" id="step1">
-        <div class="step-indicator">
-          <div class="step-dot active"></div>
-          <div class="step-dot"></div>
-          <div class="step-dot"></div>
-          <span class="step-label">1 de 3</span>
+<section class="form-sec" id="teste">
+  <div class="wrap form-wrap">
+    <div class="form-aside rv">
+      <p class="kicker">Programa beta</p>
+      <h2>Entre para o grupo de testers.</h2>
+      <p style="color:var(--ink-2);font-size:17px;margin-top:12px">Três perguntas rápidas. Menos de um minuto.</p>
+      <ul>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Acesso Pro gratuito durante todo o beta</li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Condições especiais no lançamento</li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Contato direto com quem está construindo a ferramenta</li>
+      </ul>
+    </div>
+
+    <div class="fcard rv" id="fcard">
+      <div class="fprog" id="fprog" aria-hidden="true"><i class="on"></i><i></i><i></i><span id="fprogTxt">1 de 3</span></div>
+
+      <div class="fstep active" id="step1">
+        <p class="fq" id="q1">Qual é o seu perfil?</p>
+        <div class="opts" role="radiogroup" aria-labelledby="q1" data-group="perfil">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="clube"><span class="rd"></span><span style="flex:1">Analista de clube</span><i class="ti ti-building-stadium" aria-hidden="true"></i></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="atleta"><span class="rd"></span><span style="flex:1">Analista de atleta</span><i class="ti ti-user" aria-hidden="true"></i></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="formacao"><span class="rd"></span><span style="flex:1">Em formação</span><i class="ti ti-school" aria-hidden="true"></i></button>
         </div>
-        <div class="form-group">
-          <label>Qual é o seu perfil?</label>
-          <div class="option-group" id="perfil-group">
-            <div class="option-item" data-value="clube" onclick="selectOption('perfil', this)"><div class="option-radio"></div>Analista de clube</div>
-            <div class="option-item" data-value="atleta" onclick="selectOption('perfil', this)"><div class="option-radio"></div>Analista de atleta</div>
-            <div class="option-item" data-value="formacao" onclick="selectOption('perfil', this)"><div class="option-radio"></div>Em formação</div>
-          </div>
-          <span class="form-error" id="perfil-error">Selecione uma opção para continuar.</span>
-        </div>
-        <div class="conditional-field" id="field-clube">
-          <div class="form-group"><label>Qual clube você representa?</label><input type="text" id="nome-clube" placeholder="Ex: Atlético Mineiro Sub-17"></div>
-        </div>
-        <div class="conditional-field" id="field-atleta">
-          <div class="form-group"><label>Qual atleta você acompanha?</label><input type="text" id="nome-atleta" placeholder="Ex: Nome do atleta ou categoria"></div>
-        </div>
-        <div class="conditional-field" id="field-formacao">
-          <div class="form-group"><label>Em qual escola ou curso está se formando?</label><input type="text" id="nome-escola" placeholder="Ex: Laboratório do Futebol"></div>
-        </div>
-        <button class="form-btn" onclick="goToStep2()">Continuar</button>
+        <div class="cond" id="field-clube"><div class="field"><label for="nome-clube">Qual clube você representa?</label><input type="text" id="nome-clube" placeholder="Ex: Atlético Mineiro Sub-17"></div></div>
+        <div class="cond" id="field-atleta"><div class="field"><label for="nome-atleta">Qual atleta ou categoria você acompanha?</label><input type="text" id="nome-atleta" placeholder="Ex: nome do atleta ou categoria"></div></div>
+        <div class="cond" id="field-formacao"><div class="field"><label for="nome-escola">Em qual escola ou curso você estuda?</label><input type="text" id="nome-escola" placeholder="Ex: Laboratório do Futebol"></div></div>
+        <span class="ferr" id="perfil-error" role="alert">Escolha uma opção para continuar.</span>
+        <div class="factions"><button type="button" class="btn btn-primary" id="to2">Continuar <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
       </div>
-      <!-- STEP 2 -->
-      <div class="form-step" id="step2">
-        <div class="step-indicator">
-          <div class="step-dot done"></div>
-          <div class="step-dot active"></div>
-          <div class="step-dot"></div>
-          <span class="step-label">2 de 3</span>
+
+      <div class="fstep" id="step2">
+        <p class="fq" id="q2">Como a análise entra no seu trabalho hoje?</p>
+        <div class="opts" role="radiogroup" aria-labelledby="q2" data-group="contexto">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="profissional"><span class="rd"></span><span style="flex:1">É minha função principal</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="complementar"><span class="rd"></span><span style="flex:1">É parte do trabalho, mas não a principal</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="estudando"><span class="rd"></span><span style="flex:1">Ainda estou aprendendo</span></button>
         </div>
-        <div class="form-group">
-          <label>Como você trabalha com análise hoje?</label>
-          <div class="option-group" id="contexto-group">
-            <div class="option-item" data-value="profissional" onclick="selectOption('contexto', this)"><div class="option-radio"></div>Profissionalmente, é minha função principal</div>
-            <div class="option-item" data-value="complementar" onclick="selectOption('contexto', this)"><div class="option-radio"></div>É parte do meu trabalho, mas não a função principal</div>
-            <div class="option-item" data-value="estudando" onclick="selectOption('contexto', this)"><div class="option-radio"></div>Ainda estou aprendendo e desenvolvendo</div>
-          </div>
-          <span class="form-error" id="contexto-error">Selecione uma opção para continuar.</span>
-        </div>
-        <button class="form-btn" onclick="goToStep3()">Continuar</button>
-        <button class="btn-back" onclick="goToStep(1)">Voltar</button>
+        <span class="ferr" id="contexto-error" role="alert">Escolha uma opção para continuar.</span>
+        <div class="factions"><button type="button" class="btn btn-ghost" data-back="1" aria-label="Voltar"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><button type="button" class="btn btn-primary" id="to3">Continuar <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
       </div>
-      <!-- STEP 3 -->
-      <div class="form-step" id="step3">
-        <div class="step-indicator">
-          <div class="step-dot done"></div>
-          <div class="step-dot done"></div>
-          <div class="step-dot active"></div>
-          <span class="step-label">3 de 3</span>
-        </div>
-        <div class="form-group">
-          <label>Seu nome</label>
-          <input type="text" id="nome" placeholder="Nome completo">
-          <span class="form-error" id="nome-error">Informe seu nome para continuar.</span>
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="email" placeholder="seu@email.com">
-          <span class="form-error" id="email-error">Informe um email válido.</span>
-        </div>
-        <div class="form-group">
-          <label>WhatsApp <span style="color:var(--text-muted); font-weight:400;">(opcional)</span></label>
-          <input type="tel" id="whatsapp" placeholder="(00) 00000-0000">
-        </div>
-        <button class="form-btn" id="btn-submit" onclick="submitForm()">Solicitar acesso</button>
-        <button class="btn-back" onclick="goToStep(2)">Voltar</button>
+
+      <div class="fstep" id="step3">
+        <p class="fq">Para onde mandamos seu acesso?</p>
+        <div class="field"><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" placeholder="Nome completo"><span class="ferr" id="nome-error">Informe seu nome.</span></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="seu@email.com"><span class="ferr" id="email-error">Informe um email válido.</span></div>
+        <div class="field"><label for="whatsapp">WhatsApp <small>(opcional)</small></label><input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></div>
+        <div class="factions"><button type="button" class="btn btn-ghost" data-back="2" aria-label="Voltar"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><button type="button" class="btn btn-primary" id="btn-submit">Quero ser tester</button></div>
+        <p class="fine">Usamos seus dados só para falar sobre o programa beta.</p>
       </div>
-      <!-- SUCCESS -->
-      <div class="success-state" id="success">
-        <div class="success-icon">✓</div>
-        <div class="success-title">Solicitação recebida</div>
-        <p class="success-text">Analisamos cada perfil com atenção. Você vai receber um email de confirmação em breve e retornamos com uma resposta assim que possível.</p>
+
+      <div class="fsuccess" id="success" role="status">
+        <svg class="check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3>Você está no beta.</h3>
+        <p>Enviamos um email de confirmação. Já dá para criar sua conta e gerar o primeiro relatório agora.</p>
+        <a class="btn btn-primary" href="https://potencialsports.github.io/Analise-desempenho/" target="_blank" rel="noopener" data-cta="pos-inscricao">Criar minha conta <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <span class="alt">Dica: no computador a experiência é melhor. Dúvidas? <a href="mailto:contatopotencialsports@gmail.com">Fale com a equipe</a></span>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo"><img src="https://potencialsports.github.io/beta/logo%201.png" alt="Potencial Sports" style="height:28px; width:auto; filter: brightness(0) invert(1); opacity:0.5;"></div>
-  <div class="footer-text">IA para análise de desempenho no futebol brasileiro</div>
-  <div class="footer-text">contatopotencialsports@gmail.com</div>
+<footer class="foot">
+  <div class="wrap">
+    <img src="data:image/webp;base64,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" alt="Potencial Sports · Acelerando sua análise" width="179" height="40" loading="lazy">
+    <nav aria-label="Rodapé">
+      <a href="#teste">Programa beta</a>
+      <a href="https://potencialsports.github.io/Analise-desempenho/" target="_blank" rel="noopener">Entrar na plataforma</a>
+      <a href="mailto:contatopotencialsports@gmail.com">contatopotencialsports@gmail.com</a>
+    </nav>
+  </div>
 </footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <p><b>Vagas abertas no beta</b>Teste grátis e ajude a construir</p>
+  <a href="#teste" class="btn btn-primary" data-cta="dock" tabindex="-1">Quero testar</a>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-emailjs.init('exhN16LsuK5dIqzia');
+(function(){
+'use strict';
+var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
 
-/* ── REDUCED MOTION CHECK ── */
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* topo com borda ao rolar */
+var top=$('#top');
+function onScroll(){top.classList.toggle('scrolled',window.scrollY>8)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* ── SCROLL REVEAL ── */
-(function() {
-  const targets = document.querySelectorAll('.reveal, .reveal-stagger, .mockup-report');
-  if (prefersReducedMotion) {
-    targets.forEach(el => el.classList.add('in-view'));
-    return;
+/* reveal */
+var rvEls=$$('.rv,.rv-s,#steps');
+if('IntersectionObserver' in window && !RM){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  rvEls.forEach(function(el){io.observe(el)});
+}else{rvEls.forEach(function(el){el.classList.add('on')})}
+
+/* card de relatório */
+var report=$('#report'),scoreEl=$('#rscore'),textEl=$('#rtext'),st=$('#rstatus'),stT=$('#rstatusTxt');
+var FULL='Lateral com forte volume ofensivo e boa recomposição. Atenção aos duelos defensivos no 1x1: sugerido trabalho específico de posicionamento corporal.';
+var timers=[];
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function runReport(){
+  clear();report.classList.remove('run');st.classList.remove('done');stT.textContent='Gerando';
+  scoreEl.textContent='0';textEl.textContent='';
+  $$('.bar .t i',report).forEach(function(i){i.style.width='0'});
+  if(RM){report.classList.add('run');scoreEl.textContent='79';textEl.textContent=FULL;$$('.bar .t i',report).forEach(function(i){i.style.width=i.dataset.w+'%'});st.classList.add('done');stT.textContent='Pronto';return}
+  timers.push(setTimeout(function(){
+    report.classList.add('run');
+    $$('.bar .t i',report).forEach(function(i,k){timers.push(setTimeout(function(){i.style.width=i.dataset.w+'%'},k*140))});
+    var t0=performance.now();
+    (function tick(now){var p=Math.min((now-t0)/1200,1);scoreEl.textContent=Math.round(79*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+  },250));
+  var n=0;
+  timers.push(setTimeout(function type(){
+    n+=2;textEl.textContent=FULL.slice(0,n);
+    if(n<FULL.length){timers.push(setTimeout(type,22))}else{st.classList.add('done');stT.textContent='Pronto'}
+  },1100));
+}
+runReport();
+$('#regen').addEventListener('click',runReport);
+/* leve inclinação no desktop */
+if(!RM && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  report.addEventListener('mousemove',function(e){var r=report.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;report.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)'});
+  report.addEventListener('mouseleave',function(){report.style.transform=''});
+}
+
+/* módulos */
+var MODS=[
+ {ic:'ti-user',t:'Análise de atleta',d:'Métricas técnicas, físicas e táticas ajustadas à posição e ao perfil do jogador. A IA devolve uma leitura completa e comparável entre períodos.',o:['Score geral','Radar por posição','Pontos fortes','Pontos de atenção','Recomendações']},
+ {ic:'ti-building-stadium',t:'Análise de clube',d:'Leitura coletiva por setor: modelo de jogo, organização ofensiva e defensiva, transições e padrões da equipe.',o:['Visão por setor','Padrões de jogo','Plano de melhoria']},
+ {ic:'ti-user-search',t:'Prospecção',d:'Fichas de atletas com contexto: nível dos adversários, fase da temporada e situação contratual mudam a interpretação dos números.',o:['Ficha técnica','Parecer da IA','Comparação de perfis']},
+ {ic:'ti-clipboard-list',t:'Pré-jogo',d:'Estude o adversário e saia com um plano: forças, vulnerabilidades e recomendações para a comissão técnica.',o:['Plano de jogo','Pontos a explorar','Alertas']},
+ {ic:'ti-flag-3',t:'Bola parada',d:'Organize escanteios, faltas e laterais, a favor e contra, e transforme as observações em orientações claras.',o:['Padrões ofensivos','Padrões defensivos','Orientações']},
+ {ic:'ti-video',t:'Análise de vídeo',d:'Estruture o que você viu no vídeo, com marcações e observações, e gere um relatório qualitativo a partir delas.',o:['Relatório qualitativo','Padrões identificados']},
+ {ic:'ti-heartbeat',t:'Risco de lesão',d:'Monitore a carga de GPS (Catapult, STATSports, Polar) e receba alerta quando o risco subir.',o:['Índice de risco','Alerta de carga','Recomendação de controle']},
+ {ic:'ti-layout-dashboard',t:'Dashboard e histórico',d:'Todos os relatórios salvos na sua conta, com visão de elenco e evolução ao longo do tempo.',o:['Visão de elenco','Evolução','Exportar PDF/TXT']}
+];
+var tabs=$('#modTabs'),panel=$('#modPanel');
+MODS.forEach(function(m,i){
+  var b=document.createElement('button');b.type='button';b.className='mod-tab';b.setAttribute('role','tab');b.id='mt'+i;b.setAttribute('aria-controls','modPanel');
+  b.innerHTML='<i class="ti '+m.ic+'" aria-hidden="true"></i>'+m.t;b.addEventListener('click',function(){selMod(i,true)});tabs.appendChild(b);
+});
+tabs.addEventListener('keydown',function(e){var all=$$('.mod-tab',tabs),i=all.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();selMod((i+1)%all.length,true,true)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();selMod((i-1+all.length)%all.length,true,true)}});
+function selMod(i,user,focus){
+  $$('.mod-tab',tabs).forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});
+  var m=MODS[i],cur=$('#mt'+i);
+  panel.setAttribute('aria-labelledby','mt'+i);
+  panel.innerHTML='<div class="mp-in"><span class="mp-step num">'+String(i+1).padStart(2,'0')+' / '+String(MODS.length).padStart(2,'0')+'</span><div class="mp-icon"><i class="ti '+m.ic+'" aria-hidden="true"></i></div><div class="mp-title">'+m.t+'</div><p class="mp-desc">'+m.d+'</p><div class="mp-out">O que sai no relatório</div><div class="mp-list">'+m.o.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>';
+  if(focus)cur.focus();
+  if(user&&window.innerWidth<=800){var l=cur.offsetLeft-tabs.clientWidth/2+cur.clientWidth/2;tabs.scrollTo({left:l,behavior:RM?'auto':'smooth'})}
+}
+selMod(0);
+
+/* CTA fixo no celular */
+var dock=$('#dock'),hero=$('.hero'),form=$('#teste');
+if('IntersectionObserver' in window){
+  var heroOut=false,formIn=false;
+  function upd(){var s=heroOut&&!formIn;dock.classList.toggle('show',s);dock.setAttribute('aria-hidden',s?'false':'true');$('a',dock).tabIndex=s?0:-1}
+  new IntersectionObserver(function(es){heroOut=!es[0].isIntersecting;upd()},{threshold:0}).observe(hero);
+  new IntersectionObserver(function(es){formIn=es[0].isIntersecting;upd()},{threshold:0}).observe(form);
+}
+
+/* formulário (mesma integração EmailJS) */
+try{emailjs.init('exhN16LsuK5dIqzia')}catch(e){}
+var sel={perfil:null,contexto:null};
+$$('.opts').forEach(function(g){
+  var key=g.dataset.group;
+  $$('.opt',g).forEach(function(o){o.addEventListener('click',function(){
+    $$('.opt',g).forEach(function(x){x.setAttribute('aria-checked','false')});
+    o.setAttribute('aria-checked','true');sel[key]=o.dataset.value;
+    $('#'+key+'-error').classList.remove('show');
+    if(key==='perfil'){['clube','atleta','formacao'].forEach(function(k){$('#field-'+k).classList.toggle('show',k===sel.perfil)})}
+  })});
+});
+function go(n){
+  $$('.fstep').forEach(function(s){s.classList.remove('active')});
+  $('#step'+n).classList.add('active');
+  $$('#fprog i').forEach(function(b,k){b.classList.toggle('on',k<n)});
+  $('#fprogTxt').textContent=n+' de 3';
+  var f=$('#step'+n+' input:not([type=hidden])');
+  if(f&&window.innerWidth>860)setTimeout(function(){f.focus()},50);
+}
+$('#to2').addEventListener('click',function(){if(!sel.perfil){$('#perfil-error').classList.add('show');return}go(2)});
+$('#to3').addEventListener('click',function(){if(!sel.contexto){$('#contexto-error').classList.add('show');return}go(3)});
+$$('[data-back]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.back)})});
+
+var wa=$('#whatsapp');
+wa.addEventListener('input',function(){var d=wa.value.replace(/\D/g,'').slice(0,11),o=d;if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);wa.value=o});
+
+function perfilLabel(){return {clube:'Analista de clube',atleta:'Analista de atleta',formacao:'Em formação'}[sel.perfil]||''}
+function perfilDetalhe(){var id={clube:'nome-clube',atleta:'nome-atleta',formacao:'nome-escola'}[sel.perfil];return id?$('#'+id).value.trim():''}
+function contextoLabel(){return {profissional:'Profissionalmente, é minha função principal',complementar:'É parte do meu trabalho, mas não a função principal',estudando:'Ainda estou aprendendo e desenvolvendo'}[sel.contexto]||''}
+
+var sending=false;
+$('#btn-submit').addEventListener('click',async function(){
+  if(sending)return;
+  var nome=$('#nome').value.trim(),email=$('#email').value.trim(),whatsapp=wa.value.trim(),ok=true;
+  $('#nome-error').classList.toggle('show',!nome);if(!nome)ok=false;
+  var ve=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);$('#email-error').classList.toggle('show',!ve);if(!ve)ok=false;
+  if(!ok)return;
+  var btn=this;sending=true;btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Enviando';
+  try{
+    await emailjs.send('service_3v4kxhb','template_wrch9wo',{to_email:'contatopotencialsports@gmail.com',nome:nome,email:email,whatsapp:whatsapp||'Não informado',perfil:perfilLabel(),perfil_detalhe:perfilDetalhe()||'Não informado',contexto:contextoLabel()});
+    try{await emailjs.send('service_3v4kxhb','template_cw6vgbk',{to_email:email,to_name:nome,reply_to:'contatopotencialsports@gmail.com'})}catch(e){console.warn(e)}
+    $$('.fstep').forEach(function(s){s.classList.remove('active')});
+    $('#fprog').style.display='none';
+    $('#success').classList.add('show');
+  }catch(err){
+    console.error(err);sending=false;btn.disabled=false;btn.textContent='Quero ser tester';
+    var e=$('#email-error');e.textContent='Não conseguimos enviar agora. Tente de novo ou escreva para contatopotencialsports@gmail.com.';e.classList.add('show');
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-  targets.forEach(el => io.observe(el));
+});
 })();
-
-/* ── NUMBER COUNTERS ── */
-(function() {
-  const counters = document.querySelectorAll('[data-count]');
-  if (!counters.length) return;
-  const animateCount = (el) => {
-    const target = parseFloat(el.dataset.count);
-    if (prefersReducedMotion) { el.textContent = target; return; }
-    const duration = 1400;
-    const start = performance.now();
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(target * eased);
-      if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = target;
-    }
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCount(entry.target);
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(el => io.observe(el));
-})();
-
-/* ── HERO ANIMATED GRID + PARTICLES ── */
-(function() {
-  const canvas = document.getElementById('heroCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const heroSection = canvas.closest('.hero');
-  let w, h, particles = [];
-  const GRID = 42;
-  const PARTICLE_COUNT = 34;
-
-  function resize() {
-    w = canvas.width = heroSection.offsetWidth;
-    h = canvas.height = heroSection.offsetHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function makeParticles() {
-    particles = [];
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
-        r: Math.random() * 1.6 + 0.6,
-        a: Math.random() * 0.5 + 0.15
-      });
-    }
-  }
-  makeParticles();
-
-  let raf;
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-
-    // faint grid
-    ctx.strokeStyle = 'rgba(57,212,26,0.045)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < w; x += GRID) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-    }
-    for (let y = 0; y < h; y += GRID) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
-
-    // particles + connecting lines
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-      if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j];
-        const dx = p.x - q.x, dy = p.y - q.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
-          ctx.strokeStyle = `rgba(57,212,26,${0.09 * (1 - dist / 130)})`;
-          ctx.lineWidth = 0.6;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-      }
-    }
-    for (const p of particles) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(57,212,26,${p.a})`;
-      ctx.fill();
-    }
-
-    raf = requestAnimationFrame(draw);
-  }
-
-  if (prefersReducedMotion) {
-    // draw a single static frame, skip animation loop
-    draw();
-    cancelAnimationFrame(raf);
-  } else {
-    draw();
-  }
-})();
-
-/* ── CARD MOUSE-TILT MICRO-INTERACTION ── */
-(function() {
-  if (prefersReducedMotion) return;
-  const cards = document.querySelectorAll('.glow-card');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const cx = rect.width / 2, cy = rect.height / 2;
-      const rotateX = ((y - cy) / cy) * -3.5;
-      const rotateY = ((x - cx) / cx) * 3.5;
-      card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-})();
-
-/* ── MACBOOK SCROLL EXPERIENCE: opening + zoom into screen ── */
-(function() {
-  const wrapEl = document.getElementById('macScrollWrap');
-  const stage = document.getElementById('macStage');
-  const lid = document.getElementById('macLid');
-  const hint = document.getElementById('macScrollHint');
-  const clockEl = document.getElementById('macClock');
-  if (!wrapEl || !stage || !lid) return;
-
-  if (clockEl) {
-    const now = new Date();
-    clockEl.textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  }
-
-  if (prefersReducedMotion) {
-    // Static fallback: laptop already open, screen readable, no scroll-jacking.
-    lid.style.transform = 'rotateX(-4deg)';
-    stage.style.transform = 'rotateX(4deg) scale(1.18)';
-    if (hint) hint.style.display = 'none';
-    return;
-  }
-
-  let ticking = false;
-
-  function update() {
-    ticking = false;
-    const rect = wrapEl.getBoundingClientRect();
-    const total = rect.height - window.innerHeight;
-    if (total <= 0) return;
-    let progress = -rect.top / total;
-    progress = Math.max(0, Math.min(1, progress));
-
-    // Phase A (0 → 0.55): lid opens from closed to facing the viewer.
-    const openT = Math.min(1, progress / 0.55);
-    const openEase = 1 - Math.pow(1 - openT, 3);
-    const lidAngle = -98 + openEase * 98; // -98deg (closed) → 0deg (open)
-    lid.style.transform = `rotateX(${lidAngle}deg)`;
-
-    // Phase B (0.45 → 1): camera pushes in toward the screen.
-    const zoomT = Math.max(0, Math.min(1, (progress - 0.45) / 0.55));
-    const zoomEase = zoomT * zoomT * (3 - 2 * zoomT); // smoothstep
-    const scale = 1 + zoomEase * 0.85;
-    const tiltStage = 10 - zoomEase * 10 - openEase * 2;
-    stage.style.transform = `rotateX(${tiltStage}deg) scale(${scale})`;
-
-    const base = stage.querySelector('.mac-base');
-    const shadow = stage.querySelector('.mac-shadow');
-    if (base) base.style.opacity = String(Math.max(0, 1 - zoomT * 1.4));
-    if (shadow) shadow.style.opacity = String(Math.max(0, 1 - zoomT * 1.4));
-
-    const screen = stage.querySelector('.mac-screen');
-    if (screen) {
-      screen.style.borderWidth = `${7 - zoomEase * 7}px`;
-      screen.style.borderRadius = `${15 - zoomEase * 3}px ${15 - zoomEase * 3}px ${3 - zoomEase * 3}px ${3 - zoomEase * 3}px`;
-    }
-
-    if (hint) hint.style.opacity = progress > 0.04 ? '0' : '1';
-  }
-
-  function onScroll() {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
-})();
-
-
-const state = { perfil: '', contexto: '' };
-
-function selectOption(group, el) {
-  document.querySelectorAll(`#${group}-group .option-item`).forEach(i => i.classList.remove('selected'));
-  el.classList.add('selected');
-  state[group] = el.dataset.value;
-  if (group === 'perfil') {
-    ['clube','atleta','formacao'].forEach(f => document.getElementById('field-' + f).classList.remove('visible'));
-    if (state.perfil === 'clube') document.getElementById('field-clube').classList.add('visible');
-    if (state.perfil === 'atleta') document.getElementById('field-atleta').classList.add('visible');
-    if (state.perfil === 'formacao') document.getElementById('field-formacao').classList.add('visible');
-  }
-  document.getElementById(`${group}-error`).style.display = 'none';
-}
-
-function getPerfilDetalhe() {
-  if (state.perfil === 'clube') return document.getElementById('nome-clube').value.trim();
-  if (state.perfil === 'atleta') return document.getElementById('nome-atleta').value.trim();
-  if (state.perfil === 'formacao') return document.getElementById('nome-escola').value.trim();
-  return '';
-}
-
-function getPerfilLabel() {
-  if (state.perfil === 'clube') return 'Analista de clube';
-  if (state.perfil === 'atleta') return 'Analista de atleta';
-  if (state.perfil === 'formacao') return 'Em formação';
-  return '';
-}
-
-function getContextoLabel() {
-  if (state.contexto === 'profissional') return 'Profissionalmente — função principal';
-  if (state.contexto === 'complementar') return 'Parte do trabalho, não função principal';
-  if (state.contexto === 'estudando') return 'Ainda aprendendo e desenvolvendo';
-  return '';
-}
-
-function goToStep2() {
-  if (!state.perfil) { document.getElementById('perfil-error').style.display = 'block'; return; }
-  goToStep(2);
-}
-
-function goToStep3() {
-  if (!state.contexto) { document.getElementById('contexto-error').style.display = 'block'; return; }
-  goToStep(3);
-}
-
-function goToStep(n) {
-  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-  document.getElementById('step' + n).classList.add('active');
-}
-
-function toggleFaq(el) {
-  const item = el.parentElement;
-  item.classList.toggle('open');
-}
-
-async function submitForm() {
-  const nome = document.getElementById('nome').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const whatsapp = document.getElementById('whatsapp').value.trim();
-  let valid = true;
-  if (!nome) { document.getElementById('nome-error').style.display = 'block'; valid = false; } else { document.getElementById('nome-error').style.display = 'none'; }
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || !emailRegex.test(email)) { document.getElementById('email-error').style.display = 'block'; valid = false; } else { document.getElementById('email-error').style.display = 'none'; }
-  if (!valid) return;
-  const btn = document.getElementById('btn-submit');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Enviando...';
-  try {
-    await emailjs.send('service_3v4kxhb', 'template_wrch9wo', { to_email: 'contatopotencialsports@gmail.com', nome, email, whatsapp: whatsapp || 'Não informado', perfil: getPerfilLabel(), perfil_detalhe: getPerfilDetalhe() || 'Não informado', contexto: getContextoLabel() });
-    await emailjs.send('service_3v4kxhb', 'template_cw6vgbk', { to_email: email, to_name: nome, reply_to: 'contatopotencialsports@gmail.com' });
-    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-    document.getElementById('success').style.display = 'block';
-  } catch (err) {
-    btn.disabled = false;
-    btn.innerHTML = 'Solicitar acesso';
-    alert('Erro ao enviar. Tente novamente ou entre em contato pelo Instagram.');
-    console.error(err);
-  }
-}
 </script>
 </body>
 </html>
